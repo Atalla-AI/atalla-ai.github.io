@@ -4,7 +4,7 @@
 
 ```bash
 git clone https://github.com/Atalla-AI/atalla && cd atalla
-git checkout 16c649dc0719c4b35e2e1abad8d844fdfd304b6c
+git checkout ca2f42e6a4b8d12efd8030bc15646df032007579
 python3.13 scripts/make_sample_data.py examples/tickets.csv
 python3.13 -m atalla pipeline run examples/support-pipeline.yaml
 ```

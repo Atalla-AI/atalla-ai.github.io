@@ -4,7 +4,7 @@ Requires Python 3.13. The alpha is installed from source.
 
 ```bash
 python3.13 -m pip install --target ./.deps \
-  "atalla-ai @ git+https://github.com/Atalla-AI/atalla@16c649dc0719c4b35e2e1abad8d844fdfd304b6c"
+  "atalla-ai @ git+https://github.com/Atalla-AI/atalla@ca2f42e6a4b8d12efd8030bc15646df032007579"
 export PYTHONPATH=$PWD/.deps
 python3.13 -m atalla doctor
 ```
