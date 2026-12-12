@@ -6,7 +6,22 @@
 | cuDF adapter | experimental; **no recorded GPU result**. The only 08 run had `cudf: null` and no GPU |
 | Sirius adapter | experimental; blocked on molab by `io_uring` (`BLOCKED_IO_URING`) |
 | `atalla-cuda` `sm_120` kernels | built and **12 tests passed once** on a RTX PRO 6000 Blackwell (molab, 2026-12-12), but against a different binary than the one built; **experimental, unvalidated** |
-| cuVS similarity | notebook only; no recorded GPU run |
+| RAPIDS worker (SDK 0.1.0a3/a4 candidate): `filter`, `dedupe_exact`, `profile` (cross-verified), `aggregate`, Jaccard, cuVS, diagnostics | implemented and tested on the CPU against a fake worker; **no recorded GPU run** |
+| cuVS similarity | runs in an isolated RAPIDS interpreter through the worker; no recorded GPU run |
+
+## The isolated RAPIDS worker
+
+The SDK pins Polars 2 and PyArrow 24; the RAPIDS 26.08 CUDA 13 wheels need Polars 1.42 and PyArrow 23. They can never
+share an interpreter, so GPU work runs in a **second Python** (`ATALLA_RAPIDS_PYTHON`) that executes one stdlib-only
+script (`atalla.engines.rapids_worker`, started with `python -I`). Requests and responses are typed JSON; tables travel
+as Parquet in a private work folder and are SHA-256 checked in both directions; the child gets an allowlisted
+environment. A GPU result counts only if the response says the device was synchronized. If the worker is unavailable the
+SDK falls back **only** when the pipeline allows it, and the step then reports `polars-cpu`, never a GPU backend.
+Operations with no exact GPU equivalent (float sums, means, medians, float keys) stay on the CPU on purpose.
+
+The molab first cell of notebooks 09-13, 16 and 18 (`ATALLA_ENABLE_GPU=1`) creates that second interpreter from a
+hash-pinned requirements file. The observed working set is `rapids-26.08-molab-sm120` (RTX PRO 6000 Blackwell, driver and
+runtime CUDA 13.2); it is a profile of what worked once, not a lock file.
 
 An installed package is not evidence of working GPU computation. `atalla capabilities` reports what is
 installed and why an engine is unusable. CPU-only mode imports no GPU library.
