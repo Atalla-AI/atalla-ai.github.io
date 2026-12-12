@@ -1,12 +1,13 @@
 # Notebooks
 
-[Twenty numbered notebooks](https://github.com/Atalla-AI/atalla-notebooks) in **two formats**. Do not assume
+[Sixteen numbered notebooks on `main` (twenty after `atalla-notebooks#5`)](https://github.com/Atalla-AI/atalla-notebooks) in **two formats**. Do not assume
 they all behave alike.
 
 | Notebooks | Format | Status |
 | --- | --- | --- |
 | 00-08 (environment, dependencies, RAPIDS, DuckDB, Sirius, native `sm_120` compile/build/correctness, benchmark) | historical molab export of 2026-12-12; `00` and `07` are marimo apps, the rest plain scripts | **frozen byte for byte**; their SHA-256 values are pinned in `NOTEBOOK_MANIFEST.json`. They are evidence of what happened on one machine, not a current guarantee |
-| 09-19 (profiling, dedup/privacy, embeddings/cuVS, training data, SDK end to end, Firebase artifacts, release evidence, RAPIDS preflight, DuckDB/marimo SQL, operation benchmark, same-binary check) | native marimo apps generated from reviewed sources; they also run headless with `scripts/run_notebooks.py` | tested on the CPU in CI; GPU stages (09-13, 16, 18) are opt-in and have never run on a GPU |
+| 09-15 (profiling, dedup/privacy, embeddings/cuVS, training data, SDK end to end, Firebase artifacts, release evidence) | native marimo apps generated from reviewed sources; they also run headless with `scripts/run_notebooks.py` | tested on the CPU in CI; only 09 has a GPU stage on `main`, and it has never run on a GPU |
+| 16-19 (RAPIDS preflight, DuckDB/marimo SQL, operation benchmark, same-binary check) and the GPU stages of 10-13 | in the open pull request `atalla-notebooks#5` | CPU-tested against a fake worker; not on `main` yet |
 
 09-19 run on synthetic data, install nothing unless `ATALLA_ALLOW_INSTALL=1`, and write `evidence.json` plus a
 sanitized ZIP. A missing or wrong SDK gives `DEPENDENCY_BLOCKED` (exit 2) with a stable code such as

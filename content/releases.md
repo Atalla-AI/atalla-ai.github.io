@@ -1,6 +1,6 @@
 # Release notes
 
-## 0.1.0a4 (candidate, `Atalla-AI/atalla#5`, not merged, not released)
+## 0.1.0a4 (merged in `Atalla-AI/atalla#5`, not tagged, not released)
 
 - RAPIDS worker (still experimental): `profile` (the CPU profile cross-verified on the GPU, with the verified and
   CPU-only fields named in the evidence), `aggregate` (count/min/max/n_unique and integer sum; float sum, mean and median
