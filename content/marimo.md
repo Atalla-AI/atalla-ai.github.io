@@ -1,14 +1,14 @@
 # Notebooks
 
-[Sixteen numbered notebooks](https://github.com/Atalla-AI/atalla-notebooks) in **two formats**. Do not assume
+[Twenty numbered notebooks](https://github.com/Atalla-AI/atalla-notebooks) in **two formats**. Do not assume
 they all behave alike.
 
 | Notebooks | Format | Status |
 | --- | --- | --- |
 | 00-08 (environment, dependencies, RAPIDS, DuckDB, Sirius, native `sm_120` compile/build/correctness, benchmark) | historical molab export of 2026-12-12; `00` and `07` are marimo apps, the rest plain scripts | **frozen byte for byte**; their SHA-256 values are pinned in `NOTEBOOK_MANIFEST.json`. They are evidence of what happened on one machine, not a current guarantee |
-| 09-15 (profiling, dedup/privacy, embeddings/cuVS, training data, SDK end to end, Firebase artifacts, release evidence) | plain sequential Python 3.13 (no marimo, widgets, prompts or shell magics) | generated from reviewed sources; tested on the CPU in CI |
+| 09-19 (profiling, dedup/privacy, embeddings/cuVS, training data, SDK end to end, Firebase artifacts, release evidence, RAPIDS preflight, DuckDB/marimo SQL, operation benchmark, same-binary check) | native marimo apps generated from reviewed sources; they also run headless with `scripts/run_notebooks.py` | tested on the CPU in CI; GPU stages (09-13, 16, 18) are opt-in and have never run on a GPU |
 
-09-15 run on synthetic data, install nothing unless `ATALLA_ALLOW_INSTALL=1`, and write `evidence.json` plus a
+09-19 run on synthetic data, install nothing unless `ATALLA_ALLOW_INSTALL=1`, and write `evidence.json` plus a
 sanitized ZIP. A missing or wrong SDK gives `DEPENDENCY_BLOCKED` (exit 2) with a stable code such as
 `SDK_NOT_IMPORTABLE`, `SDK_SHADOWED` or `SDK_REF_INVALID`, never a crash.
 
@@ -28,7 +28,7 @@ sanitized ZIP. A missing or wrong SDK gives `DEPENDENCY_BLOCKED` (exit 2) with a
 
 Interactive use only; follow molab's [restrictions](https://marimo.io/pages/molab/restrictions): no remote
 control, tunnels, services or unattended jobs. Every GPU step is run by you, on purpose.
-For example: `ATALLA_ENABLE_GPU=1` for notebook 11, `ATALLA_ENGINE=gpu` for 13, and
+For example: `ATALLA_ENABLE_GPU=1` for notebooks 09-13, 16 and 18 (one RAPIDS first cell, once per session), `ATALLA_ENGINE=gpu` (also opts in) for 13, and
 `ATALLA_EVIDENCE_PATHS=...` to give notebook 15 the earlier ZIPs.
 
 Any pipeline can be exported with `atalla pipeline export-marimo`.
