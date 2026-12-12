@@ -5,7 +5,7 @@ TestPyPI or other package index release.
 
 ```bash
 python3.13 -m pip install --target ./.deps \
-  "atalla-ai @ git+https://github.com/Atalla-AI/atalla@02dab7b8f3e6d30d328ec83e939c9c99029e6163"
+  "atalla-ai @ git+https://github.com/Atalla-AI/atalla@5cee2f2303740fa43ba4b35e785869072c67a01a"
 export PYTHONPATH=$PWD/.deps
 python3.13 -m atalla doctor
 ```
@@ -18,12 +18,12 @@ Linux is the only platform the project tests. No GPU, CUDA toolkit or Docker is 
 
 | Item | State |
 | --- | --- |
-| Commit above | `0.1.0a4` **candidate** from `Atalla-AI/atalla` pull request 5 (not merged): the isolated RAPIDS worker operations, the strict manifest gate and the release-tag check. It is the commit the notebooks and the Firebase API are pinned to. CPU tests pass; no GPU run of the new operations exists |
-| `0.1.0a3` | merged to `main` (merge commit `ef59ba90eef95f3d0391e349c5d8f310ecded8f0`): the first isolated RAPIDS worker (`filter`, `dedupe_exact`); never run on a GPU |
+| Commit above | `0.1.0a4`, merge commit of `Atalla-AI/atalla` pull request 5 on `main`: the isolated RAPIDS worker operations, the strict manifest gate and the release-tag check. CPU tests and CI pass; no GPU run of the new operations exists. Not tagged, not released |
+| `0.1.0a3` | merged earlier (merge commit `ef59ba90eef95f3d0391e349c5d8f310ecded8f0`): the first isolated RAPIDS worker (`filter`, `dedupe_exact`); never run on a GPU |
 | earlier | `0.1.0a1`/`0.1.0a2` content is included in both |
 | GitHub release | none exists. A manual, GitHub-only pre-release workflow is prepared and has not been run |
 
-When the candidate pull request is merged, this page will pin its merge commit.
+The next merge commit replaces the pin above; the notebooks and the Firebase API are moved to it in the same change.
 
 ## Verifying what you installed
 

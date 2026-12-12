@@ -19,7 +19,7 @@ environment. A GPU result counts only if the response says the device was synchr
 SDK falls back **only** when the pipeline allows it, and the step then reports `polars-cpu`, never a GPU backend.
 Operations with no exact GPU equivalent (float sums, means, medians, float keys) stay on the CPU on purpose.
 
-The molab first cell of notebooks 09-13, 16 and 18 (`ATALLA_ENABLE_GPU=1`) creates that second interpreter from a
+The molab first cell of the GPU notebooks (`ATALLA_ENABLE_GPU=1`; 09 on `main`, 10-13, 16 and 18 in `atalla-notebooks#5`) creates that second interpreter from a
 hash-pinned requirements file. The observed working set is `rapids-26.08-molab-sm120` (RTX PRO 6000 Blackwell, driver and
 runtime CUDA 13.2); it is a profile of what worked once, not a lock file.
 
