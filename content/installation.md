@@ -5,20 +5,20 @@ TestPyPI or other package index release.
 
 ```bash
 python3.13 -m pip install \
-  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.8/atalla_ai-0.1.0a8-py3-none-any.whl
+  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.11/atalla_ai-0.1.0a11-py3-none-any.whl
 python3.13 -m atalla doctor
 ```
 
-This is the GitHub pre-release **v0.1.0-alpha.8** (`0.1.0a8`, commit `ccde6fac37b7db810cdaf9bf3c592b69c679e921`). It installs the SDK and its
+This is the GitHub pre-release **v0.1.0-alpha.11** (`0.1.0a11`, commit `bc0e581da5c60dff10aebf4ae7ce8b3ae9bbb392`). It installs the SDK and its
 dependencies into the current Python; use your own environment tooling if you want isolation. Linux is the only platform the project tests.
 No GPU, CUDA toolkit or Docker is needed.
 
 | Asset | SHA-256 |
 | --- | --- |
-| `atalla_ai-0.1.0a8-py3-none-any.whl` | `884b80373c56f139330a72e0d8cc66da5757e73aac1d41390ed85c524e152a3d` |
-| `atalla_ai-0.1.0a8.tar.gz` | `7bdc24925d2c6475e405341706b20d3926c10e88e2b40a92be9e39ec74d77574` |
-| `release-manifest.json` | `7a4f58a06941dadff46d7f0b94ff51336a1ca34545f95893f0e38b013dba50ed` |
-| `release-descriptor.json` | `538cfcd75e9f4ac469e61db29c0580e4781ec58b0eff0ce62f65dbc9227ac174` |
+| `atalla_ai-0.1.0a11-py3-none-any.whl` | `884b80373c56f139330a72e0d8cc66da5757e73aac1d41390ed85c524e152a3d` |
+| `atalla_ai-0.1.0a11.tar.gz` | `2f8de681f693fea5b2691a07876d0e0997a993223d8c69c8ed318431c93be221` |
+| `release-manifest.json` | `95f6a38af40e64a84f78fb27fb4436f259f63138b9b172aa2be62973d7ae0643` |
+| `release-descriptor.json` | `bef4d5cf59ab7fc15c246819fc757056263c30c647cbef6cb6d6001cbb94f88d` |
 
 Check a download against the release's `SHA256SUMS` (`sha256sum -c SHA256SUMS`). The release workflow also creates a GitHub build attestation;
 verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla`. The hashes bind the files to the pinned descriptor; they are not a signature.
@@ -27,7 +27,10 @@ verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla`. The hashes b
 
 | Item | State |
 | --- | --- |
-| `0.1.0a8` | First GitHub release: the compatibility engine (`atalla env ...`: inventory, plan verifier, dry-run resolver with a modeled mode, upstream scanner, guarded install), the isolated RAPIDS worker operations and verified release identity. CPU tests and CI pass; **no GPU run of any of it exists** |
+| `0.1.0a11` | Current. Adds the fixes found by the first real GPU runs: GPU Jaccard (CuPy sparse dtype) and the cuVS import on molab (NVIDIA libraries loaded by path). **Verified on a real NVIDIA RTX PRO 6000 Blackwell (SM120) in a molab session**: notebook 23 (CuPy: exact deduplication, Jaccard) and notebook 24 (cuVS brute-force search) passed against CPU references with worker evidence. One session, one environment snapshot: this is not a compatibility rate |
+| `0.1.0a10` | Never released (its tag was pushed; the release attempt was blocked by the tag verifier counting an earlier failed attempt); its content ships in a11 |
+| `0.1.0a9` | Released; GPU Jaccard fixed, but cuVS still could not load `libnvrtc` on molab (fixed in a11) |
+| `0.1.0a8` | First GitHub release: the compatibility engine (`atalla env ...`), the isolated RAPIDS worker operations and verified release identity. CPU only; the first GPU run of it found the defects fixed later |
 | `0.1.0a7` | Never released. Its tag was pushed but the release workflow stopped at its own tag check before building anything; the tag is not reused |
 | earlier | `0.1.0a1`-`0.1.0a6` were commit-pinned merges only; no release or tag exists for them |
 

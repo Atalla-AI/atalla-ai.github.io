@@ -33,3 +33,18 @@ For example: `ATALLA_ENABLE_GPU=1` for notebooks 09-13, 16 and 18 (one RAPIDS fi
 `ATALLA_EVIDENCE_PATHS=...` to give notebook 15 the earlier ZIPs.
 
 Any pipeline can be exported with `atalla pipeline export-marimo`.
+
+## Pairing Claude Code with a molab GPU notebook (marimo pair)
+
+The supported way to run Atalla's GPU validation interactively is marimo's own **pair** integration: in the running GPU notebook open
+**Actions > Pair an agent**, choose your agent and run the copied command on your computer. The command carries a token for that one notebook.
+Keep it out of repositories, notebooks, evidence files and chat. The agent then uses `marimo pair list` / `marimo pair execute --token-file ...`
+(install the CPU-side client with `pip install marimo`; nothing GPU related is installed locally).
+
+What it is for: running the validated notebooks (23 CuPy, 24 cuVS), reading failures and fixing them without copying evidence by hand.
+What it is not: an unattended job runner. A session is the user's own notebook, bounded by molab's limits and restrictions; Atalla does not
+keep it alive, host a service in it or use it as a CI runner. If the token expires, pair again.
+
+Results from the first paired session (NVIDIA RTX PRO 6000 Blackwell, compute capability 12.0, CUDA 13.4 compiler, driver 595.71.05):
+notebook 23 and notebook 24 both ended `GPU_VALIDATED` against Atalla 0.1.0a11, after the session found and fixed three SDK defects (GPU
+Jaccard dtype, cuVS NCCL/cuBLAS and NVRTC loading). Dependency planning, installation and Atalla GPU correctness are separate gates in the evidence.
