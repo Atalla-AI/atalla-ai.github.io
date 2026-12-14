@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 PAGES = [
     ("index", "Home"), ("getting-started", "Getting started"), ("installation", "Installation"),
     ("architecture", "Architecture"), ("sdk", "SDK reference"), ("cli", "CLI reference"),
-    ("recipes", "Recipes"), ("sql", "SQL guide"), ("gpu", "GPU support"), ("compatibility", "Dependency compatibility"), ("sm120", "SM120 build guide"),
+    ("recipes", "Recipes"), ("sql", "SQL guide"), ("gpu", "GPU support"), ("status", "Dependencies and inference"), ("compatibility", "Dependency compatibility"), ("sm120", "SM120 build guide"),
     ("marimo", "marimo notebooks"), ("local-workflow", "Local workflow (Zed and Claude)"), ("firebase", "Firebase"), ("huggingface", "Hugging Face"),
     ("agent-skills", "Agent Skills and MCP"), ("security", "Security"), ("benchmarks", "Benchmarks"),
     ("troubleshooting", "Troubleshooting"), ("contributing", "Contributing"), ("releases", "Release notes"),

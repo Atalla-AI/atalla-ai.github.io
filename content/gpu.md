@@ -1,5 +1,7 @@
 # GPU support
 
+> Newer recorded results (CuPy, cuVS, the native library, a Transformers reference model, and the blocked RAPIDS/vLLM plans) are on the [status page](status.html). The table below predates them.
+
 | Path | Status |
 | --- | --- |
 | DuckDB, Polars, PyArrow on CPU | tested |
