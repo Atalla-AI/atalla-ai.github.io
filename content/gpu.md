@@ -8,6 +8,9 @@
 | `atalla-cuda` `sm_120` kernels | built and **12 tests passed once** on a RTX PRO 6000 Blackwell (molab, 2026-12-12), but against a different binary than the one built; **experimental, unvalidated** |
 | RAPIDS worker (SDK 0.1.0a3/a4 candidate): `filter`, `dedupe_exact`, `profile` (cross-verified), `aggregate`, Jaccard, cuVS, diagnostics | implemented and tested on the CPU against a fake worker; **no recorded GPU run** |
 | cuVS similarity | runs in an isolated RAPIDS interpreter through the worker; no recorded GPU run |
+| CuPy worker (`dedupe_exact`, Jaccard) on SDK 0.1.0a11 | **GPU validated in one molab session** (RTX PRO 6000 Blackwell, CC 12.0): 18/18 checks against independent CPU references, six dedupe key configurations plus expected rejections; CuPy 14.2.0 freshly installed through the guarded installer in a pristine session. One snapshot; not a compatibility rate |
+| cuVS brute-force top-k (squared Euclidean, inner product) on SDK 0.1.0a11 | **GPU validated, incremental**: 14/14 checks, recall@5 = 1.0 against a float64 reference, in the **same** session as the CuPy run (so not an independent fresh install) |
+| `atalla-cuda` `sm_120` library (c898fe2) | built with `nvcc` inside molab on 2026-12-15, 12 CPU + 1 smoke + 7 GPU tests passed on the same binary hash; the exact retrieved bytes passed again. **Experimental, not published**: the build is not bit-reproducible across scratch paths, `cuobjdump` was unavailable, and portability beyond that environment is not audited |
 
 ## The isolated RAPIDS worker
 
@@ -30,4 +33,4 @@ installed and why an engine is unusable. CPU-only mode imports no GPU library.
 exposed 13.2 (`cudaErrorInsufficientDriver`). Install RAPIDS with versions matching your driver's CUDA level.
 
 A benchmark counts as a GPU result only if cuDF actually ran, results matched the CPU, timing was synchronized,
-and the exact library hashes are recorded. Nothing published here meets that bar yet.
+and the exact library hashes are recorded. The CuPy and cuVS correctness runs above meet the correctness part for their scopes; no GPU speedup is claimed anywhere.

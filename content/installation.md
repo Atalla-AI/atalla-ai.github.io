@@ -15,13 +15,16 @@ No GPU, CUDA toolkit or Docker is needed.
 
 | Asset | SHA-256 |
 | --- | --- |
-| `atalla_ai-0.1.0a11-py3-none-any.whl` | `884b80373c56f139330a72e0d8cc66da5757e73aac1d41390ed85c524e152a3d` |
+| `atalla_ai-0.1.0a11-py3-none-any.whl` | `42b4eb6be38126efdf21c46e6f4cc03887a561f5bdb07ea3135e5eae47ab0d96` |
 | `atalla_ai-0.1.0a11.tar.gz` | `2f8de681f693fea5b2691a07876d0e0997a993223d8c69c8ed318431c93be221` |
 | `release-manifest.json` | `95f6a38af40e64a84f78fb27fb4436f259f63138b9b172aa2be62973d7ae0643` |
 | `release-descriptor.json` | `bef4d5cf59ab7fc15c246819fc757056263c30c647cbef6cb6d6001cbb94f88d` |
+| `release-validation.json` | `647dec34604197d7c2df2ddc225c78af9e466be48b7b7955221e8d2a7804089f` |
+| `compatibility-profiles.json` | `7f1728318a39d83e9ad868653e2fe9c50b496b420232aa61f8e81e6c8408cbc8` |
+| `SHA256SUMS` | `0dd8f0cd59f2e4fc2851e21387a897f1ecbffb2188677c91a3e74a17e1c00fbe` |
 
 Check a download against the release's `SHA256SUMS` (`sha256sum -c SHA256SUMS`). The release workflow also creates a GitHub build attestation;
-verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla`. The hashes bind the files to the pinned descriptor; they are not a signature.
+verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `bc0e581`). The hashes bind the files to the pinned descriptor; they are not a signature.
 
 ## Which version is this?
 
