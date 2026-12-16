@@ -1,6 +1,6 @@
 # Dependencies, inference and what is proven
 
-This page is dated **2026-12-15** and states only what a recorded run or a merged test supports.
+This page is dated **2026-12-16** and states only what a recorded run or a merged test supports.
 
 ## Releases
 
@@ -28,13 +28,17 @@ managed environment, forces an install, or builds a private environment on molab
 
 ## Inference
 
+The Atalla build installs beside molab's packages without changing any of them (47 packages added). It uses the Triton attention backend only: no FlashAttention, FlashInfer or FlashMLA.
+Beside a loaded vLLM model, cuDF, cuML, cuGraph, cuVS, Dask-cuDF, cuDF-Polars, RMM and CuPy passed 15/15 checks from a separate pinned overlay run in a worker process.
+The table under Dependency governance is the 2026-12-15 plan for installing the **official** packages into the environment itself.
+
 | Path | Status |
 | --- | --- |
-| vLLM | **not run** (`INFERENCE_NOT_RUN`). molab lacks cmake, ninja, make, rustc and cargo, and the vLLM dependency closure (`numba==0.65.0`, `apache-tvm-ffi==0.1.9`, `nvidia-cutlass-dsl==4.5.2`, ...) conflicts with the protected environment, so serving needs a separate GPU host. A compile-only SM120 build workflow exists in `atalla-cuda` (manual start, free GitHub-hosted runner, pinned source commit); a compile is not a GPU result |
+| vLLM 0.25.1, Atalla Triton-only build | **ran** on an RTX PRO 6000 Blackwell in one molab session with `Qwen/Qwen2.5-0.5B-Instruct`: FP16 16/16 engine checks, BF16 15/16 (one of four concurrent replies was worded differently from its solo run), local chat API 8/8. Unreleased and experimental; not published as a binary |
 | Hugging Face Transformers (reference) | `Qwen/Qwen2.5-0.5B-Instruct` at revision `7ae557604adf` answered on an RTX PRO 6000 Blackwell in one notebook session (bf16, deterministic, streaming and cancel checked). It is a **reference**, not vLLM, and one session is not a benchmark |
 | `atalla.inference` engine for the reference | the SDK class `TransformersEngine` itself ran the same model on the RTX PRO 6000: 25 of 25 checks (config, refusals, streaming, cancel, VRAM release), from a hash-verified source tree in a separate process of the same live session. Provenance stays `UNVERIFIED`; this is not a wheel validation, not a fresh install and not vLLM |
 | Remote serving host | an adapter exists and is **disabled by default** (`NOT_CONFIGURED`): explicit https endpoint and host allowlist, public-address check, no redirects, size and rate limits, credential from a named environment variable. Nothing is served through it yet |
-| Studio assistant panel | merged; works against the local runtime. Only a **mocked** engine is wired in, so no real model is served through Studio yet. The suggestion -> preview -> approval -> versioned-save logic is merged and unit-tested; it is not yet wired into the pages |
+| Studio assistant panel | the local runtime API it calls was run with the real vLLM engine (streaming, cancel, history, dataset metadata, tool approval). The browser UI itself has only been tested against the **mocked** engine |
 
 ## Native SM120 kernels
 
@@ -47,5 +51,5 @@ statically linked CUDA runtime are still open.
 
 ## molab boundary
 
-molab is an interactive notebook environment. Atalla uses it only to run notebooks you start. There is no tunnel, no served endpoint and no background job;
+molab is an interactive notebook environment. Atalla uses it only to run code you start. There is no tunnel and no served endpoint; Studio does not connect to molab as an inference service.
 Studio does not connect to molab as an inference service.
