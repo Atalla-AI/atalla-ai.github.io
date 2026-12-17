@@ -21,7 +21,7 @@ jobs:
       - name: Documentation toolchain (pinned; Great Docs itself comes from the commit in SOURCE.lock.json)
         run: python -m pip install --no-cache-dir -r requirements-docs.txt
       - name: CPU dependencies of the SDK so that llms.txt can import it (no torch, vLLM or CUDA)
-        run: python -m pip install --no-cache-dir --target "$RUNNER_TEMP/sdkdeps" "polars" "duckdb" "pydantic" "typer" "pyarrow" "pyyaml" "packaging" "fastapi" "uvicorn" "httpx"
+        run: python -m pip install --no-cache-dir --target "$RUNNER_TEMP/sdkdeps" "duckdb>=1.5.6,<1.6" "polars>=2.0,<3" "pyarrow>=24" "pydantic>=2.11,<3" "sqlglot>=30,<31" "typer>=0.24" "PyYAML>=6" "packaging>=24"
       - name: Build with Great Docs, validate (SEO, offline site check, links)
         env:
           SDK_DEPS_PATH: ${{ runner.temp }}/sdkdeps
