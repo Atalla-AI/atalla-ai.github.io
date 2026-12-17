@@ -1,0 +1,46 @@
+---
+
+title: "SM120 build guide"
+description: "For NVIDIA compute capability 12.0. Status: experimental. The kernels ran their tests once on one GPU"
+---
+
+For NVIDIA compute capability 12.0. **Status: experimental.** The kernels ran their tests once on one GPU
+(molab, 2026-12-12) but not against a verified single binary, so they are not validated. The project decision is
+to keep them experimental; no binary is published.
+
+```bash
+git clone https://github.com/Atalla-AI/atalla-cuda && cd atalla-cuda
+python3.13 -m pytest          # CPU reference, needs g++
+scripts/preflight.py          # compiler, driver, glibc
+scripts/build_sm120.sh        # needs nvcc
+```
+
+Then, on a CC 12.0 GPU with CuPy:
+
+```bash
+export ATALLA_CUDA_LIBRARY=$PWD/build-sm120/libatalla_cuda.so
+ATALLA_GPU_TESTS=1 python3 -m pytest
+```
+
+To validate on your own GPU, use the opt-in `benchmarks/molab_validate_native.py` (`ATALLA_GPU_VALIDATION=1`).
+It runs CPU, native and cuDF in separate processes and records the library hash. Build once and test
+that same file; the loader reports its SHA-256 with `atalla_cuda.library_info()`.
+
+A library built against a newer glibc may not load on an older system. Build on the
+target distribution.
+
+## First real SM120 run (2026-12-14, molab, experimental)
+
+`atalla-cuda` commit `c898fe2` was fetched as an exact GitHub source tarball in a paired molab GPU session and compiled with the notebook's own
+`nvcc` 13.4 (`-gencode arch=compute_120,code=sm_120`; molab has no `cmake`, so the three `.cu` files were compiled directly, which is not the
+repository's CMake build). The same library bytes (one SHA-256) were used for the build, the CPU-reference tests (12), the smoke test (1) and the
+GPU correctness tests (7, including a 1,000,003-row fingerprint comparison with the host reference). The binary links glibc 2.41 of the molab
+image; it is **not** advertised as compatible with other systems and is not published. `cuobjdump` is not available there, so the embedded
+architectures were not inspected.
+
+## Loader, packaging and round trip (2026-12-15, experimental)
+
+`atalla.native` (SDK) loads a library only if its SHA-256, size, ABI, SM target, glibc ceiling and needed libraries match a reviewed manifest, and it loads the verified bytes from a
+sealed in-memory file so the file cannot change between the check and the load. Shipping an approved entry is a release decision; the list is empty today. `atalla-cuda` provides
+`scripts/package_native.py` (deterministic archive with manifest, SBOM and evidence) and `scripts/verify_native_package.py` (checks it without extracting or loading). A header parse of the
+fatbin shows ELF for architecture 120 only (no PTX). The packaged bytes passed 18 of 18 GPU checks through the loader; see [status](status.qmd) for scope and what remains open.

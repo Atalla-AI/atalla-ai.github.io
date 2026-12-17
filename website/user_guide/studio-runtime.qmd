@@ -1,0 +1,57 @@
+---
+title: "Studio and the GPU runtime"
+description: "How the hosted Atalla Studio reaches your data and a molab RTX PRO 6000 without a public GPU endpoint."
+---
+
+## Topology
+
+```text
+browser (https://atalla-ai-studio.web.app)
+   └─ http://127.0.0.1:8765        Atalla CPU runtime on your computer (token, host and origin checks)
+        └─ `marimo pair execute`    the official pairing CLI, one allow-listed action per call
+             └─ molab notebook      NVIDIA RTX PRO 6000 Blackwell (SM120), Python 3.13, CUDA 13
+```
+
+No GPU port is exposed and no tunnel is used. Your data stays in the local workspace; only the typed, allow-listed actions of the bridge agent
+(`hello`, `status`, `start_job`, `job`, `cancel_job`, model load, chat, cancel, unload) cross the pairing channel.
+
+## Start the runtime
+
+1. Open the molab notebook and keep it running. Create the pairing with the official `marimo pair` setup so that
+   `~/.config/atalla/pair/session.json` and `marimo.token` exist (the folder is `0700`, the token file `0600`).
+2. Start the runtime on your computer, CPU only, with the Python 3.13 you already have (no virtual environment):
+
+```bash
+CUDA_VISIBLE_DEVICES="" python3.13 -m atalla runtime serve --workspace ~/atalla-workspace \
+  --port 8765 --allow-origin https://atalla-ai-studio.web.app --molab-pair
+```
+
+3. In Studio open **Settings → Runtime**, enter `http://127.0.0.1:8765` and the printed session token, then press **Connect**.
+   Allow the browser's local-network prompt. The token is kept in memory only.
+
+A `410` from the pairing CLI means the molab sandbox expired: create a new pairing and press **Reconnect**.
+The `--molab-sdk-src` and `--molab-overlay` options exist for development against sandbox paths; they are not part of a clean release setup.
+
+## What each Studio page shows
+
+| Route | Purpose |
+| --- | --- |
+| `/app` | Connection state, current project, engine and job summary |
+| `/app/projects`, `/app/datasets`, `/app/sql` | Project and dataset lifecycle; DuckDB CPU SQL (SELECT only) |
+| `/app/pipelines`, `/app/review`, `/app/reports` | DAG editor, review queue, artifacts and reports |
+| `/app/analytics` | GPU analytics jobs: region/day charts, operation timings, device and VRAM, per-engine checks |
+| `/app/dependency-graph` | Measured vs resolved vs installed packages for baseline, overlay and the vLLM worker |
+| `/app/settings/runtime` | Pairing wizard, heartbeat, capability matrix, the exact local command |
+| Assistant | Qwen3.5-4B load, chat, cancel, unload; history stays local |
+
+Chat answers arrive in **batches** (the bridge polls the notebook); this is not token-level streaming and is labeled as such.
+
+## Evidence labels
+
+| Label | Meaning |
+| --- | --- |
+| `SOURCE_VALIDATED` | Development source tested on a live GPU; not a released wheel |
+| `GPU_VALIDATED` | A released wheel ran the check in one recorded session |
+| `HOSTED_GPU_E2E_VALIDATED` | The hosted Studio, in the owner's external browser, reached the GPU through the runtime |
+
+As of 2026-12-17 the Qwen3.5-4B and RAPIDS-suite results carry `SOURCE_VALIDATED`; `HOSTED_GPU_E2E_VALIDATED` has not been claimed.

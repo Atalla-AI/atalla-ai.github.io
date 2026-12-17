@@ -1,0 +1,24 @@
+---
+title: "Version control and release admission"
+description: "Repositories, pins, locks, CI and how a build becomes a release."
+---
+
+## The eight repositories
+
+| Repository | Role |
+| --- | --- |
+| `Atalla-AI/atalla` | Python SDK, CLI, local runtime, molab bridge |
+| `Atalla-AI/atalla-cuda` | Native SM120 recipe, build hashes, provenance |
+| `Atalla-AI/atalla-notebooks` | marimo notebooks and the notebook manifest |
+| `Atalla-AI/atalla-studio` | Static Next.js Studio |
+| `Atalla-AI/atalla-firebase` | Hosting, Firestore rules, config lock, guarded deploy |
+| `Atalla-AI/atalla-actions` | Reusable workflows: pin agreement, stack graph, evidence admission, version watch |
+| `Atalla-AI/atalla-operations` | Evidence, runbooks, status, rollback |
+| `Atalla-AI/atalla-ai.github.io` | This documentation (Great Docs) |
+
+## Rules
+
+- A release is immutable. A fix after release becomes the next version; a14 bytes are never edited.
+- Source-validated, wheel-validated and hosted-validated are different labels (see [Studio and the GPU runtime](studio-runtime.qmd)).
+- `SOURCE.lock.json` in the documentation repository pins the SDK commit, the Great Docs commit and the Quarto version. The docs workflow never follows a branch tip.
+- Dependency graph pages distinguish *measured* (a recorded run), *resolved* (a planner result) and *installed* (a live snapshot).

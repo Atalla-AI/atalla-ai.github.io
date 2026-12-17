@@ -1,0 +1,19 @@
+---
+title: "Atalla: from raw data to AI-ready datasets"
+description: "Local-first AI data engineering on CPU and NVIDIA GPUs, with a Studio, a Python SDK and a native SM120 vLLM build."
+---
+
+Atalla profiles, cleans, deduplicates, redacts, splits and prepares datasets, and records what happened to every row.
+It runs on your computer (DuckDB, Polars) and, when you pair a molab notebook, on an NVIDIA RTX PRO 6000 Blackwell (SM120)
+with RAPIDS and a qualified vLLM 0.25.1 build.
+
+**Status: alpha.** Released: `0.1.0a14`. The source tree is at `0.1.0a15`, unreleased. Nothing is published to PyPI.
+Results carry explicit labels (`SOURCE_VALIDATED`, `GPU_VALIDATED`, `HOSTED_GPU_E2E_VALIDATED`); see [Studio and the GPU runtime](user_guide/studio-runtime.qmd).
+
+- [Get started](user_guide/getting-started.qmd) and [install the released wheel](user_guide/installation.qmd)
+- [Architecture](user_guide/architecture.qmd) and [version control](user_guide/version-control.qmd)
+- [GPU stack: RAPIDS and Qwen3.5-4B](user_guide/rapids-and-qwen.qmd)
+- [Studio](https://atalla-ai-studio.web.app) · [Source](https://github.com/Atalla-AI/atalla) · [Models and wheels](https://huggingface.co/waqasm86/Atalla-AI)
+
+Atalla is named in honor of Mohamed M. Atalla, who with Dawon Kahng developed the first successful MOSFET in 1959.
+This independent project has no affiliation with, or endorsement from, either person's estate or employers, or any hardware vendor.
