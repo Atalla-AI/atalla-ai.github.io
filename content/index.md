@@ -3,7 +3,7 @@
 Atalla is a local-first data engineering toolkit: profile, clean, deduplicate, redact,
 split and prepare datasets, and keep a record of what happened to every row.
 
-**Status: alpha (`0.1.0a11`).** CPU engines are tested. The CuPy and cuVS paths have run on a real GPU in one molab session each (scoped, not a compatibility rate; see [GPU support](gpu.html) and [Local workflow](local-workflow.html)).
+**Status: alpha (`0.1.0a14`).** CPU engines are tested. The CuPy, cuVS and vLLM paths have run on a real GPU (RTX PRO 6000 Blackwell) in molab sessions (scoped, not a compatibility rate; see [GPU support](gpu.html) and [Local workflow](local-workflow.html)).
 Nothing is published to PyPI.
 
 - [Getting started](getting-started.html)

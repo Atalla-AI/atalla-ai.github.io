@@ -1,11 +1,10 @@
 # Dependencies, inference and what is proven
 
-This page is dated **2026-12-16** and states only what a recorded run or a merged test supports.
+This page is dated **2026-12-17** and states only what a recorded run or a merged test supports.
 
 ## Releases
 
-The latest release is `v0.1.0-alpha.11`. Everything below that is merged to `main` but not released (the chat transport, the Transformers reference engine, the native-library loader,
-the remote-provider adapter, the extra compatibility profiles and notebooks 25 to 34) is **unreleased**; install the release, not `main`, unless you are developing.
+The latest release is `v0.1.0-alpha.14` (GitHub pre-release; the same wheel is on Hugging Face). A fix for atalla#10 is merged-pending as the unreleased `0.1.0a15`; install the release, not `main`, unless you are developing.
 
 ## Dependency governance
 
@@ -34,7 +33,7 @@ The table under Dependency governance is the 2026-12-15 plan for installing the 
 
 | Path | Status |
 | --- | --- |
-| vLLM 0.25.1, Atalla Triton-only build | **ran** on an RTX PRO 6000 Blackwell in two molab sessions with `Qwen/Qwen2.5-0.5B-Instruct`: FP16 16/16 engine checks, BF16 15/16 (two next tokens tie exactly in BF16, so batch order picks one), local chat API 8/8. Experimental alpha, published on [Hugging Face](https://huggingface.co/waqasm86/Atalla-AI) with SDK 0.1.0a14; not a GitHub release |
+| vLLM 0.25.1, Atalla Triton-only build | **ran** on an RTX PRO 6000 Blackwell in two molab sessions with `Qwen/Qwen2.5-0.5B-Instruct`: FP16 16/16 engine checks, BF16 15/16 (two next tokens tie exactly in BF16, so batch order picks one), local chat API 8/8. Experimental alpha, published on [Hugging Face](https://huggingface.co/waqasm86/Atalla-AI) with SDK 0.1.0a14 (also the GitHub pre-release `v0.1.0-alpha.14`) |
 | Hugging Face Transformers (reference) | `Qwen/Qwen2.5-0.5B-Instruct` at revision `7ae557604adf` answered on an RTX PRO 6000 Blackwell in one notebook session (bf16, deterministic, streaming and cancel checked). It is a **reference**, not vLLM, and one session is not a benchmark |
 | `atalla.inference` engine for the reference | the SDK class `TransformersEngine` itself ran the same model on the RTX PRO 6000: 25 of 25 checks (config, refusals, streaming, cancel, VRAM release), from a hash-verified source tree in a separate process of the same live session. Provenance stays `UNVERIFIED`; this is not a wheel validation, not a fresh install and not vLLM |
 | Remote serving host | an adapter exists and is **disabled by default** (`NOT_CONFIGURED`): explicit https endpoint and host allowlist, public-address check, no redirects, size and rate limits, credential from a named environment variable. Nothing is served through it yet |
