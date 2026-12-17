@@ -3,9 +3,9 @@
  "note": "Immutable inputs of the documentation build. Change deliberately; the workflow never follows a branch tip.",
  "sdk": {
   "repository": "https://github.com/Atalla-AI/atalla",
-  "commit": "0133d89a4ea3cc54b0923ef3a36c4951eb5d1c97",
+  "commit": "9a25b8a539283ceabf4f3e20928159bd8f8100e6",
   "project_version": "0.1.0a15",
-  "released_version": "0.1.0a14"
+  "released_version": "0.1.0a15"
  },
  "great_docs": {
   "repository": "https://github.com/posit-dev/great-docs",
