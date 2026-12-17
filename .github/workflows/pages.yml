@@ -6,21 +6,36 @@ permissions:
   contents: read
 concurrency:
   group: pages-${{ github.ref }}
+env:
+  QUARTO_VERSION: "1.11.9"
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.13"}
-      - run: python -m pip install -r requirements.txt
-      - run: python build.py
-      - if: github.ref == 'refs/heads/main'
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+        with: {version: "1.11.9"}
+      - name: Documentation toolchain (pinned; Great Docs itself comes from the commit in SOURCE.lock.json)
+        run: python -m pip install --no-cache-dir -r requirements-docs.txt
+      - name: CPU dependencies of the SDK so that llms.txt can import it (no torch, vLLM or CUDA)
+        run: python -m pip install --no-cache-dir --target "$RUNNER_TEMP/sdkdeps" "polars" "duckdb" "pydantic" "typer" "pyarrow" "pyyaml" "packaging" "fastapi" "uvicorn" "httpx"
+      - name: Build with Great Docs, validate (SEO, offline site check, links)
+        env:
+          SDK_DEPS_PATH: ${{ runner.temp }}/sdkdeps
+        run: bash scripts/build_site.sh --validate
+      - name: Secret scan of the built site
+        run: "! grep -rEq 'hf_[A-Za-z0-9]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|\"private_key\"|ghp_[A-Za-z0-9]{30,}' _site"
+      - if: github.ref == 'refs/heads/main' && github.repository == 'Atalla-AI/atalla-ai.github.io'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        with: {path: site}
+        with: {path: _site}
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: {name: site-preview, path: _site, retention-days: 7}
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'Atalla-AI/atalla-ai.github.io'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 5

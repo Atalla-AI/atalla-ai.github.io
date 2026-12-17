@@ -1,0 +1,109 @@
+# Great Docs configuration for the Atalla documentation site.
+# scripts/stage_source.py stages the pinned Atalla SDK commit and overlays this directory; build with
+#   great-docs build --config website/great-docs.yml
+display_name: Atalla
+parser: numpy
+dynamic: false          # static analysis only: never import atalla, torch, vLLM or CUDA while documenting
+
+repo: https://github.com/Atalla-AI/atalla
+repo_style: widget
+source:
+  enabled: true
+  branch: SDK_COMMIT    # replaced by stage_source.py with the pinned SDK commit, so links never move
+
+site_url: https://atalla-ai.github.io/
+pypi: false             # distributed from GitHub releases and Hugging Face, not PyPI
+package_info_page: false
+attribution: true
+dark_mode_toggle: true
+back_to_top: true
+
+logo:
+  light: assets/logo.svg
+  dark: assets/logo-dark.svg
+  show_title: false
+favicon:
+  icon: assets/icon.svg
+
+hero:
+  enabled: false        # the homepage (website/index.qmd) is hand-written
+homepage: index
+
+markdown_pages:
+  enabled: true
+  widget: true
+
+seo:
+  enabled: true
+  sitemap:
+    enabled: true
+  robots:
+    enabled: true
+    allow_all: true
+  canonical:
+    enabled: true
+    base_url: https://atalla-ai.github.io/
+  title_template: "{page_title} | {site_name}"
+  default_description: >-
+    Atalla is a local-first Python 3.13 toolkit for AI data engineering with DuckDB on CPU, RAPIDS on NVIDIA GPUs
+    and a native vLLM 0.25.1 build for the RTX PRO 6000 Blackwell (SM120, CUDA 13).
+
+skill:
+  enabled: true
+  well_known: true
+
+user_guide:
+  - section: "Get started"
+    contents:
+      - getting-started.qmd
+      - installation.qmd
+      - local-workflow.qmd
+  - section: "Data engineering"
+    contents:
+      - sql.qmd
+      - recipes.qmd
+      - sdk.qmd
+      - cli.qmd
+  - section: "GPU and inference"
+    contents:
+      - gpu.qmd
+      - rapids-and-qwen.qmd
+      - sm120.qmd
+      - benchmarks.qmd
+      - huggingface.qmd
+  - section: "Studio and notebooks"
+    contents:
+      - studio-runtime.qmd
+      - marimo.qmd
+      - notebooks.qmd
+      - firebase.qmd
+  - section: "Architecture and versions"
+    contents:
+      - architecture.qmd
+      - compatibility.qmd
+      - status.qmd
+      - version-control.qmd
+  - section: "API by module"
+    contents:
+      - api-core.qmd
+      - api-quality.qmd
+      - api-engines.qmd
+      - api-inference.qmd
+      - api-runtime.qmd
+      - api-compatibility.qmd
+      - api-native-security.qmd
+  - section: "Operations"
+    contents:
+      - security.qmd
+      - troubleshooting.qmd
+      - agent-skills.qmd
+      - contributing.qmd
+      - releases.qmd
+
+reference:
+  - title: "Core"
+    desc: "The pipeline builder, dataset handle and the base exception. Every other public name is under API by module."
+    contents:
+      - Pipeline
+      - Dataset
+      - AtallaError

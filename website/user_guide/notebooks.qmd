@@ -1,0 +1,18 @@
+---
+title: "Notebook catalog"
+description: "The numbered marimo notebooks and what each one proves."
+---
+
+The notebooks live in `Atalla-AI/atalla-notebooks`; `NOTEBOOK_MANIFEST.json` records every file's SHA-256, mode and last observed state.
+Notebooks 00 to 08 are immutable molab exports.
+
+| Range | Topic | Mode |
+| --- | --- | --- |
+| 00-03 | Environment inventory, dependency preflight, RAPIDS installation, DuckDB and Hugging Face | CPU / GPU |
+| 04-08 | Sirius probe (blocked by io_uring), native SM120 build and correctness, DuckDB vs Polars vs cuDF | GPU / CPU |
+| 09-13 | Profiling and quality, dedup and privacy, embeddings and cuVS, AI dataset preparation, SDK end to end | CPU with optional GPU |
+| 14-15 | Firebase artifact integration, release evidence export | CPU |
+| 16-19 | RAPIDS preflight, DuckDB SQL in marimo, GPU benchmark, SM120 same-binary check | CPU / optional GPU |
+| 20-24 | molab inventory, dependency plan, drift, native CuPy and cuVS GPU validation | CPU, GPU opt-in |
+
+If a Pair session expires (`410`), open the notebook again and recreate the pairing; the notebooks never install packages into the managed environment.

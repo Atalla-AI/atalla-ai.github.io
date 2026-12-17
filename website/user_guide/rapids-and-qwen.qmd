@@ -1,0 +1,30 @@
+---
+title: "RAPIDS and Qwen3.5-4B on SM120"
+description: "The GPU analytics suite, the pinned model and the exact results recorded on 2026-12-17."
+---
+
+## Hardware and stack
+
+NVIDIA RTX PRO 6000 Blackwell Server Edition (compute capability 12.0, about 96 GiB, driver 595.71), Python 3.13, CUDA 13,
+PyTorch 2.11.0+cu130 and the Atalla vLLM 0.25.1 wheel `vllm-0.25.1+atalla.sm120.1-cp313-cp313-linux_x86_64.whl`
+(SHA-256 `824cfaf48f1c9f31c690525067b00fb0b05b3f35d166ff136ee239c1c863dcc9`, native SM120 plus some fixed-arch SASS, **Triton attention only**).
+molab's installed packages are never modified: RAPIDS 26.12 comes from a hash-pinned overlay used in separate worker processes with a clean environment.
+
+## RAPIDS analytics suite
+
+The SDK's analytics worker (`atalla.runtime.run_worker`, suite in the molab agent) runs each library in its own process. On 2026-12-17 (source-mode, one session):
+
+| Result | Libraries |
+| --- | --- |
+| PASS | CuPy, RMM, cuDF, Dask-cuDF, cuML, cuGraph, cuVS, cuDF-Polars, cuCIM, pylibraft, nvforest |
+| BLOCKED | raft-dask: the communicator timed out and crashed; isolated in its own process with a timeout |
+
+12 PASS and 1 BLOCKED (cuVS is counted twice by design). cuCIM needs the clean-environment worker with the right preload, not an inherited `LD_LIBRARY_PATH`.
+Nothing here claims multi-GPU scaling: there is one GPU.
+
+## Qwen3.5-4B
+
+`Qwen/Qwen3.5-4B` at revision `c7429d5a8ed57f4a9cfdaf1af76a8943eba0ae97`, text only, thinking disabled, FP16, tensor parallel 1, context 4096,
+`gpu_memory_utilization` 0.45. Recorded: 19/19 engine checks, multi-turn chat, cancellation and recovery, unload back to the 563 MiB baseline,
+about 1.6 s Pair round trip per poll. Long-context retrieval was **not** asserted. The model allow-list keeps `validated_backends` empty until
+the exact released wheel is qualified.

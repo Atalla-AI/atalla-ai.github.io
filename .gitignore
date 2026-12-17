@@ -1,3 +1,7 @@
 site/
 __pycache__/
 .deps/
+_site/
+_src/
+reports/
+__pycache__/
