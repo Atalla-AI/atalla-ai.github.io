@@ -7,7 +7,7 @@ Atalla profiles, cleans, deduplicates, redacts, splits and prepares datasets, an
 It runs on your computer (DuckDB, Polars) and, when you pair a molab notebook, on an NVIDIA RTX PRO 6000 Blackwell (SM120)
 with RAPIDS and a qualified vLLM 0.25.1 build.
 
-**Status: alpha.** Released: `0.1.0a14`. The source tree is at `0.1.0a15`, unreleased. Nothing is published to PyPI.
+**Status: alpha.** Released: `0.1.0a15` (pre-release `v0.1.0-alpha.15`). Nothing is published to PyPI.
 Results carry explicit labels (`SOURCE_VALIDATED`, `GPU_VALIDATED`, `HOSTED_GPU_E2E_VALIDATED`); see [Studio and the GPU runtime](user_guide/studio-runtime.qmd).
 
 - [Get started](user_guide/getting-started.qmd) and [install the released wheel](user_guide/installation.qmd)

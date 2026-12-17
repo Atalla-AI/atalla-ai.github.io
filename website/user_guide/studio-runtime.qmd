@@ -52,6 +52,7 @@ Chat answers arrive in **batches** (the bridge polls the notebook); this is not 
 | --- | --- |
 | `SOURCE_VALIDATED` | Development source tested on a live GPU; not a released wheel |
 | `GPU_VALIDATED` | A released wheel ran the check in one recorded session |
-| `HOSTED_GPU_E2E_VALIDATED` | The hosted Studio, in the owner's external browser, reached the GPU through the runtime |
+| `HOSTED_GPU_E2E_AUTOMATED` | The deployed Studio origin, driven by an automated Chrome on the owner's computer, reached the real GPU through the loopback runtime |
+| `HOSTED_GPU_E2E_VALIDATED` | The same path, performed by the owner in their own external browser |
 
-As of 2026-12-17 the Qwen3.5-4B and RAPIDS-suite results carry `SOURCE_VALIDATED`; `HOSTED_GPU_E2E_VALIDATED` has not been claimed.
+As of 2026-12-18 the RAPIDS-suite and Qwen3.5-4B results carry `GPU_VALIDATED` for the installed `0.1.0a15` wheel (the 2026-12-17 runs stay `SOURCE_VALIDATED` history). The hosted path carries `HOSTED_GPU_E2E_AUTOMATED`: the deployed `https://atalla-ai-studio.web.app`, a wrong token refused, a runtime connected over loopback, a dataset registered and queried with DuckDB, a live RAPIDS job (12 PASS, raft-dask BLOCKED), Qwen3.5-4B loaded, answered, streamed and cancelled, then unloaded, and an offline runtime reported. `HOSTED_GPU_E2E_VALIDATED` (the owner's own browser) has not been claimed.
