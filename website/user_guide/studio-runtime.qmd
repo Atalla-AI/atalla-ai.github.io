@@ -1,9 +1,40 @@
 ---
 title: "Studio and the GPU runtime"
-description: "How the hosted Atalla Studio reaches your data and a molab RTX PRO 6000 without a public GPU endpoint."
+description: "Drive a molab RTX PRO 6000 from Atalla Studio with a browser alone, or through a runtime you run yourself."
 ---
 
-## Topology
+## molab cloud mode (nothing to install on your computer)
+
+```text
+browser (https://atalla-ai-studio.web.app)
+   <-> Firebase Realtime Database      ciphertext only
+   <-> worker in your molab notebook   outbound connections only; no public port
+        └─ NVIDIA RTX PRO 6000 Blackwell (SM120): RAPIDS and vLLM
+```
+
+1. In your molab notebook install the released wheel (below, or notebook 25's install button) and keep the notebook running.
+2. Sign in to Studio, open **GPU analytics** and press **Connect molab GPU**. Copy the connect code.
+3. Paste it into notebook 25's password field and press **Connect Studio**. Without notebook 25, Studio shows the two cells to run.
+4. Press **Run on GPU**, or load Qwen3.5-4B and chat in the Assistant.
+
+**Security.** The connect code carries a random 256-bit key that is never written to the database. Every request and answer is sealed with
+AES-256-GCM and bound to your account, the session and its place in the sequence, so the database holds only ciphertext and cannot forge messages.
+Only the signed-in owner can create requests; a session lasts at most 8 hours; the worker holds no Firebase, Google, Pair or Hugging Face
+credential and serves only the runtime's typed operations. The code is a secret: keep it in the password field, never in a cell.
+
+**Where data goes.** In this mode projects, datasets and prompts live in the notebook sandbox, and pass through Firebase as ciphertext. Request and
+answer records are removed after use; **Disconnect** (or signing out) deletes the session and stops the worker. Anything stored in the sandbox
+ends with the sandbox.
+
+**Limits.** The notebook session must stay alive: closing your laptop does not stop the worker, but molab's own session lifetime applies. When
+the worker stops answering Studio shows **session lost** (in about 45 seconds). Uploads and answers are limited to a few megabytes, and the Spark
+plan's database quotas apply. One GPU workload runs at a time.
+
+## Developer connection: a runtime on your computer
+
+This earlier path still works and keeps your workspace on your own disk.
+
+### Topology
 
 ```text
 browser (https://atalla-ai-studio.web.app)
@@ -15,7 +46,7 @@ browser (https://atalla-ai-studio.web.app)
 No GPU port is exposed and no tunnel is used. Your data stays in the runtime workspace; only the typed, allow-listed actions of the bridge agent
 (`hello`, `status`, `start_job`, `job`, `cancel_job`, model load, chat, cancel, unload) cross the pairing channel.
 
-## Start the runtime
+### Start the runtime
 
 1. Open the molab notebook and keep it running. Create the pairing with the official `marimo pair` setup so that
    `~/.config/atalla/pair/session.json` and `marimo.token` exist (the folder is `0700`, the token file `0600`).
@@ -23,7 +54,7 @@ No GPU port is exposed and no tunnel is used. Your data stays in the runtime wor
 
 ```bash
 python3.13 -m pip install \
-  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.16/atalla_ai-0.1.0a16-py3-none-any.whl marimo==0.26.1
+  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.18/atalla_ai-0.1.0a18-py3-none-any.whl marimo==0.26.1
 python3.13 -m atalla runtime serve --workspace ~/atalla-workspace \
   --allow-origin https://atalla-ai-studio.web.app --molab-pair --open
 ```
@@ -64,7 +95,10 @@ Chat answers arrive in **batches** (the bridge polls the notebook); this is not 
 | --- | --- |
 | `SOURCE_VALIDATED` | Development source tested on a live GPU; not a released wheel |
 | `GPU_VALIDATED` | A released wheel ran the check in one recorded session |
-| `HOSTED_GPU_E2E_AUTOMATED` | The deployed Studio origin, driven by an automated Chrome on the owner's computer, reached the real GPU through the loopback runtime |
-| `HOSTED_GPU_E2E_VALIDATED` | The same path, performed by the owner in their own external browser |
+| `HOSTED_GPU_E2E_AUTOMATED` | The deployed Studio, driven by an automated browser, reached the real GPU |
+| `HOSTED_GPU_E2E_VALIDATED` | The same path, performed by the owner in their own browser |
 
-As of 2026-12-18 the RAPIDS-suite and Qwen3.5-4B results carry `GPU_VALIDATED` for the installed `0.1.0a15` wheel (the 2026-12-17 runs stay `SOURCE_VALIDATED` history). The hosted path carries `HOSTED_GPU_E2E_AUTOMATED`: the [deployed Studio](https://atalla-ai-studio.web.app), a wrong token refused, a runtime connected over loopback, a dataset registered and queried with DuckDB, a live RAPIDS job (12 PASS, raft-dask BLOCKED), Qwen3.5-4B loaded, answered, streamed and cancelled, then unloaded, and an offline runtime reported. `HOSTED_GPU_E2E_VALIDATED` (the owner's own browser) has not been claimed.
+On 2026-12-18 the deployed Studio, in molab cloud mode with no runtime running anywhere else, used the released `0.1.0a18` wheel on the GPU:
+12 library checks passed and raft-dask was BLOCKED (its communicator does not start on one GPU); Qwen3.5-4B loaded, answered, streamed, stopped,
+answered again and unloaded. A killed worker, sign-out and an invalid report file were also checked. The browser was automated, so this is
+`HOSTED_GPU_E2E_AUTOMATED`; `HOSTED_GPU_E2E_VALIDATED` has not been claimed.
