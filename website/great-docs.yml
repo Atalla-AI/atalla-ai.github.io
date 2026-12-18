@@ -45,7 +45,7 @@ seo:
     base_url: https://atalla-ai.github.io/
   title_template: "{page_title} | {site_name}"
   default_description: >-
-    Atalla is a local-first Python 3.13 toolkit for AI data engineering with DuckDB on CPU, RAPIDS on NVIDIA GPUs
+    Atalla is a Python 3.13 toolkit for AI data engineering with DuckDB on CPU, RAPIDS on NVIDIA GPUs
     and a native vLLM 0.25.1 build for the RTX PRO 6000 Blackwell (SM120, CUDA 13).
 
 skill:

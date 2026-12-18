@@ -17,7 +17,7 @@ Security rules deny everything by default; members are viewer or editor only thr
 can be written only by a trusted server-side controller, never by a browser. Rules are tested on emulators (34/34) and a deployed-site test confirmed that another
 user and an anonymous caller are refused, and that a browser cannot forge an evidence record.
 
-## Local runtime and GPU
+## Runtime and GPU
 
 The hosted page does not run your data. Start a runtime on your computer and allow the site's origin:
 

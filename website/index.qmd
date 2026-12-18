@@ -1,13 +1,13 @@
 ---
 title: "Atalla: from raw data to AI-ready datasets"
-description: "Local-first AI data engineering on CPU and NVIDIA GPUs, with a Studio, a Python SDK and a native SM120 vLLM build."
+description: "AI data engineering on CPU and NVIDIA GPUs, with a Studio, a Python SDK and a native SM120 vLLM build."
 ---
 
 Atalla profiles, cleans, deduplicates, redacts, splits and prepares datasets, and records what happened to every row.
-It runs on your computer (DuckDB, Polars) and, when you pair a molab notebook, on an NVIDIA RTX PRO 6000 Blackwell (SM120)
+It runs on CPU (DuckDB, Polars) and, when you pair a molab notebook, on an NVIDIA RTX PRO 6000 Blackwell (SM120)
 with RAPIDS and a qualified vLLM 0.25.1 build.
 
-**Status: alpha.** Released: `0.1.0a15` (pre-release `v0.1.0-alpha.15`). Nothing is published to PyPI.
+**Status: alpha.** Released: `0.1.0a16` (pre-release `v0.1.0-alpha.16`). Nothing is published to PyPI.
 Results carry explicit labels (`SOURCE_VALIDATED`, `GPU_VALIDATED`, `HOSTED_GPU_E2E_VALIDATED`); see [Studio and the GPU runtime](user_guide/studio-runtime.qmd).
 
 - [Get started](user_guide/getting-started.qmd) and [install the released wheel](user_guide/installation.qmd)

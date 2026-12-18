@@ -7,7 +7,7 @@ description: "CLI   Python API   MCP   marimo notebooks   Studio (browser)"
 ```text
  CLI   Python API   MCP   marimo notebooks   Studio (browser)
   \        |         |           |                 | loopback + token
-   +-------+---------+-----------+------- local runtime
+   +-------+---------+-----------+------- Atalla runtime
                       |
         pipeline specification (JSON/YAML DAG)
                       |
@@ -25,7 +25,7 @@ description: "CLI   Python API   MCP   marimo notebooks   Studio (browser)"
 
 | Repository | Visibility | Role |
 | --- | --- | --- |
-| `atalla` | public | SDK, CLI, local runtime, MCP server |
+| `atalla` | public | SDK, CLI, runtime, MCP server |
 | `atalla-cuda` | public | optional `sm_120` kernels |
 | `atalla-notebooks` | public | marimo validation notebooks |
 | `atalla-studio` | private | visual workspace |

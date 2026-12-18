@@ -1,6 +1,6 @@
 ---
 
-title: "Local workflow: Zed, Claude and a paired molab GPU"
+title: "Developer workflow: Zed, Claude and a paired molab GPU"
 description: "Edit and review source on your own computer; run only bounded, interactive GPU stages in a notebook you opened on molab."
 ---
 

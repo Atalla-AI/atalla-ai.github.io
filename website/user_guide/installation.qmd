@@ -9,32 +9,33 @@ TestPyPI or other package index release.
 
 ```bash
 python3.13 -m pip install \
-  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.15/atalla_ai-0.1.0a15-py3-none-any.whl
+  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.16/atalla_ai-0.1.0a16-py3-none-any.whl
 python3.13 -m atalla doctor
 ```
 
-This is the GitHub pre-release **v0.1.0-alpha.15** (`0.1.0a15`, commit `9a25b8a539283ceabf4f3e20928159bd8f8100e6`). It installs the SDK and its
+This is the GitHub pre-release **v0.1.0-alpha.16** (`0.1.0a16`, commit `42e1f4ab859b1c96d72d10f1df1436f09a18690d`). It installs the SDK and its
 dependencies into the current Python; use your own environment tooling if you want isolation. Linux is the only platform the project tests.
 No GPU, CUDA toolkit or Docker is needed to install it. The same wheel (identical bytes) is on [Hugging Face](https://huggingface.co/waqasm86/Atalla-AI).
 
 | Asset | SHA-256 |
 | --- | --- |
-| `atalla_ai-0.1.0a15-py3-none-any.whl` | `82ae943aef6f6f4a5eb7e8fd5999b9d7dbf223bdbf8b16f602ededb27a20fc54` |
-| `atalla_ai-0.1.0a15.tar.gz` | `79c1db65612aeff68e42fab9892a505e1c953d0b653a71c56834a40ea662c438` |
-| `release-manifest.json` | `d2ff26f127d30c8bf72449e8b932fc37659a4cb0665f9771725e02e2e4bccb50` |
-| `release-descriptor.json` | `e2144b4a8e6b9199fbf9cb1b0bceb79fecd9d7ef90cc568ccf3ce20e948abc66` |
-| `release-validation.json` | `ed6c4feaa76d2ce88e33d65946423ffddc7c3b3b5cea4f9c41d9b9d7ef259960` |
+| `atalla_ai-0.1.0a16-py3-none-any.whl` | `dc8af7d3afcee179b793ef4b2059de10608b255fcc621ec786bb7cd41973851b` |
+| `atalla_ai-0.1.0a16.tar.gz` | `522ae8a08be6de143c9b9ccf994ca7f3dd7a8a2ca153d7a3e499bd7d69563068` |
+| `release-manifest.json` | `006930f8ccb13752c06d13be5b6a3ae4049523f5fdad018074e0e93f33c6ad2a` |
+| `release-descriptor.json` | `590e2c4cdf1bfaed0fb793399b21eec222f99d21b2af6c3bacb8bde65ed2d68d` |
+| `release-validation.json` | `1d135ccc87adb39a121fc80d4b5d1aa740e23ab30639bf5b4fc5417c2e7ebd30` |
 | `compatibility-profiles.json` | `79019f24356cba043f2a3524a1fb6eb68f683907882ac313f9cfcf05b6cbe5f5` |
-| `SHA256SUMS` | `2afc25691963ddf117e0019ce131fbd3df4c8977800ae3bc3516cce6a61bceff` |
+| `SHA256SUMS` | `3fe2a744857e10f9814d2ad7ec9b9afb85875928ef9298b1a9b1ef618d9134dc` |
 
 Check a download against the release's `SHA256SUMS` (`sha256sum -c SHA256SUMS`). The release workflow also creates a GitHub build attestation;
-verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `9a25b8a`). The hashes bind the files to the pinned descriptor; they are not a signature.
+verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `42e1f4a`). The hashes bind the files to the pinned descriptor; they are not a signature.
 
 ## Which version is this?
 
 | Item | State |
 | --- | --- |
-| `0.1.0a15` | Current. Adds the molab GPU bridge, the RAPIDS analytics suite and the Studio GPU endpoints, and admits `Qwen/Qwen3.5-4B` for the vLLM backend. **Verified from the installed wheel** (the exact released bytes) on an RTX PRO 6000 Blackwell (SM120) on molab: RAPIDS suite 12 PASS and 1 BLOCKED (raft-dask, sandbox limitation), Qwen3.5-4B engine checks 12/12 including an asserted long-context retrieval, RAPIDS beside a resident model 2/2. One GPU model, one provider, one session; no speedup claim. |
+| `0.1.0a16` | Current. One checked installer for the RAPIDS folder, a GPU readiness gate, `atalla runtime doctor` and a one-click Studio link. **Verified from the released wheel** on an RTX PRO 6000 Blackwell (SM120) on molab: notebook 25 executed (11 PASS; raft-dask and cuCIM BLOCKED, the latter because its extra folder was not installed), Qwen3.5-4B load, stream, cancel and unload, analytics beside the resident model. One session; no speedup claim. |
+| `0.1.0a15` | Previous. Adds the molab GPU bridge, the RAPIDS analytics suite and the Studio GPU endpoints, and admits `Qwen/Qwen3.5-4B` for the vLLM backend. **Verified from the installed wheel** (the exact released bytes) on an RTX PRO 6000 Blackwell (SM120) on molab: RAPIDS suite 12 PASS and 1 BLOCKED (raft-dask, sandbox limitation), Qwen3.5-4B engine checks 12/12 including an asserted long-context retrieval, RAPIDS beside a resident model 2/2. One GPU model, one provider, one session; no speedup claim. |
 | `0.1.0a14` | Previous release, still published unchanged. Fixes wrong GPU aggregation results in a13 and the review findings of 2026-12-17; adds the vLLM inference engine and chat transport. **Verified on an RTX PRO 6000 Blackwell (SM120) on molab** from the published Hugging Face revision: engine FP16 16/16, BF16 15/16, chat API 8/8, RAPIDS beside vLLM 15/15, notebooks 09/10/11/12/16/18 under this release identity. One GPU model; not a compatibility rate. **Known limitation (atalla#10):** the dependency dry run can run the build backend of a transitive direct-URL source dependency; fixed in the unreleased `0.1.0a15` |
 | `0.1.0a13`, `0.1.0a12` | Hugging Face only, not GitHub releases. a13 has a GPU aggregation defect: use a14 |
 | `0.1.0a11` | Released earlier. Adds the fixes found by the first real GPU runs: GPU Jaccard (CuPy sparse dtype) and the cuVS import on molab (NVIDIA libraries loaded by path). **Verified on a real NVIDIA RTX PRO 6000 Blackwell (SM120) in a molab session**: notebook 23 (CuPy: exact deduplication, Jaccard) and notebook 24 (cuVS brute-force search) passed against CPU references with worker evidence. One session, one environment snapshot: this is not a compatibility rate |
