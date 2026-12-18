@@ -8,7 +8,7 @@ This page is dated **2026-12-17** and states only what a recorded run or a merge
 
 ## Releases
 
-The latest release is `v0.1.0-alpha.15` (GitHub pre-release; the identical wheel is on Hugging Face; a14 stays published unchanged). Install the release, not `main`, unless you are developing.
+The latest release is `v0.1.0-alpha.16` (GitHub pre-release; the identical wheel is on Hugging Face; a14 stays published unchanged). Install the release, not `main`, unless you are developing.
 
 ## Dependency governance
 
@@ -58,7 +58,7 @@ statically linked CUDA runtime are still open.
 ## molab boundary
 
 molab is an interactive notebook environment. Atalla uses it only to run code you start. There is no tunnel and no public endpoint.
-Since 2026-12-17 the local Atalla runtime (loopback, token-protected, CPU only) can drive a paired molab GPU notebook through the official `marimo pair` mechanism
+Since 2026-12-17 the Atalla runtime (loopback, token-protected, CPU only) can drive a paired molab GPU notebook through the official `marimo pair` mechanism
 (`atalla runtime serve --molab-pair`): GPU analytics jobs and the Qwen3.5-4B chat model run on the notebook host, and the hosted Studio talks only to your own loopback runtime.
 That path was exercised on 2026-12-18 from the deployed Studio in an automated Chrome on the ThinkPad, through the loopback runtime, on the real GPU (label `HOSTED_GPU_E2E_AUTOMATED`). The owner's own-browser run (`HOSTED_GPU_E2E_VALIDATED`) has not been done and is not claimed.
 See [Studio and the GPU runtime](studio-runtime.qmd).

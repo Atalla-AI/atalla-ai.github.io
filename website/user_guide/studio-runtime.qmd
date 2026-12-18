@@ -12,25 +12,37 @@ browser (https://atalla-ai-studio.web.app)
              └─ molab notebook      NVIDIA RTX PRO 6000 Blackwell (SM120), Python 3.13, CUDA 13
 ```
 
-No GPU port is exposed and no tunnel is used. Your data stays in the local workspace; only the typed, allow-listed actions of the bridge agent
+No GPU port is exposed and no tunnel is used. Your data stays in the runtime workspace; only the typed, allow-listed actions of the bridge agent
 (`hello`, `status`, `start_job`, `job`, `cancel_job`, model load, chat, cancel, unload) cross the pairing channel.
 
 ## Start the runtime
 
 1. Open the molab notebook and keep it running. Create the pairing with the official `marimo pair` setup so that
    `~/.config/atalla/pair/session.json` and `marimo.token` exist (the folder is `0700`, the token file `0600`).
-2. Start the runtime on your computer, CPU only, with the Python 3.13 you already have (no virtual environment):
+2. Start the runtime on the computer whose browser opens Studio. It needs Python 3.13 and no GPU:
 
 ```bash
-CUDA_VISIBLE_DEVICES="" python3.13 -m atalla runtime serve --workspace ~/atalla-workspace \
-  --port 8765 --allow-origin https://atalla-ai-studio.web.app --molab-pair
+python3.13 -m pip install \
+  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.16/atalla_ai-0.1.0a16-py3-none-any.whl marimo==0.26.1
+python3.13 -m atalla runtime serve --workspace ~/atalla-workspace \
+  --allow-origin https://atalla-ai-studio.web.app --molab-pair --open
 ```
 
-3. In Studio open **Settings → Runtime**, enter `http://127.0.0.1:8765` and the printed session token, then press **Connect**.
-   Allow the browser's local-network prompt. The token is kept in memory only.
+`--open` opens Studio already connected (the same link is printed as **Connect Studio with one click**). The token is kept in memory only.
+You can also paste the address `http://127.0.0.1:8765` and the token in **Settings → Runtime**.
 
-A `410` from the pairing CLI means the molab sandbox expired: create a new pairing and press **Reconnect**.
-The `--molab-sdk-src` and `--molab-overlay` options exist for development against sandbox paths; they are not part of a clean release setup.
+3. Allow the browser to reach apps on this device when it asks. If it does not ask and the page says the runtime cannot be reached,
+   open the site settings (icon left of the address bar) for the Studio site and allow **loopback / local network access**;
+   in Brave also allow localhost access. Without this permission the browser blocks every request to the runtime.
+4. On **GPU analytics**, if the GPU environment is not `READY`, press **Prepare GPU environment** and wait. Then press **Run on GPU**.
+
+The released SDK must be installed in the molab notebook first (the same `pip install` line, or notebook 25's install button).
+
+## When something does not work
+
+Run `python3.13 -m atalla runtime doctor`. It checks the listener, the pairing, the GPU, the SDK on molab and the RAPIDS folder,
+and says what to do for each. A new pairing saved in `~/.config/atalla/pair` is picked up without restarting the runtime.
+A molab sandbox that has ended needs a new Pair command from molab; the RAPIDS folder must then be prepared again.
 
 ## What each Studio page shows
 
@@ -41,8 +53,8 @@ The `--molab-sdk-src` and `--molab-overlay` options exist for development agains
 | `/app/pipelines`, `/app/review`, `/app/reports` | DAG editor, review queue, artifacts and reports |
 | `/app/analytics` | GPU analytics jobs: region/day charts, operation timings, device and VRAM, per-engine checks |
 | `/app/dependency-graph` | Measured vs resolved vs installed packages for baseline, overlay and the vLLM worker |
-| `/app/settings/runtime` | Pairing wizard, heartbeat, capability matrix, the exact local command |
-| Assistant | Qwen3.5-4B load, chat, cancel, unload; history stays local |
+| `/app/settings/runtime` | Pairing wizard, heartbeat, capability matrix, the exact start command |
+| Assistant | Qwen3.5-4B load, chat, cancel, unload; history stays in the runtime |
 
 Chat answers arrive in **batches** (the bridge polls the notebook); this is not token-level streaming and is labeled as such.
 
@@ -55,4 +67,4 @@ Chat answers arrive in **batches** (the bridge polls the notebook); this is not 
 | `HOSTED_GPU_E2E_AUTOMATED` | The deployed Studio origin, driven by an automated Chrome on the owner's computer, reached the real GPU through the loopback runtime |
 | `HOSTED_GPU_E2E_VALIDATED` | The same path, performed by the owner in their own external browser |
 
-As of 2026-12-18 the RAPIDS-suite and Qwen3.5-4B results carry `GPU_VALIDATED` for the installed `0.1.0a15` wheel (the 2026-12-17 runs stay `SOURCE_VALIDATED` history). The hosted path carries `HOSTED_GPU_E2E_AUTOMATED`: the deployed `https://atalla-ai-studio.web.app`, a wrong token refused, a runtime connected over loopback, a dataset registered and queried with DuckDB, a live RAPIDS job (12 PASS, raft-dask BLOCKED), Qwen3.5-4B loaded, answered, streamed and cancelled, then unloaded, and an offline runtime reported. `HOSTED_GPU_E2E_VALIDATED` (the owner's own browser) has not been claimed.
+As of 2026-12-18 the RAPIDS-suite and Qwen3.5-4B results carry `GPU_VALIDATED` for the installed `0.1.0a15` wheel (the 2026-12-17 runs stay `SOURCE_VALIDATED` history). The hosted path carries `HOSTED_GPU_E2E_AUTOMATED`: the [deployed Studio](https://atalla-ai-studio.web.app), a wrong token refused, a runtime connected over loopback, a dataset registered and queried with DuckDB, a live RAPIDS job (12 PASS, raft-dask BLOCKED), Qwen3.5-4B loaded, answered, streamed and cancelled, then unloaded, and an offline runtime reported. `HOSTED_GPU_E2E_VALIDATED` (the owner's own browser) has not been claimed.

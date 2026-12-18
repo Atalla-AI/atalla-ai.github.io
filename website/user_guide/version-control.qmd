@@ -7,7 +7,7 @@ description: "Repositories, pins, locks, CI and how a build becomes a release."
 
 | Repository | Role |
 | --- | --- |
-| `Atalla-AI/atalla` | Python SDK, CLI, local runtime, molab bridge |
+| `Atalla-AI/atalla` | Python SDK, CLI, runtime, molab bridge |
 | `Atalla-AI/atalla-cuda` | Native SM120 recipe, build hashes, provenance |
 | `Atalla-AI/atalla-notebooks` | marimo notebooks and the notebook manifest |
 | `Atalla-AI/atalla-studio` | Static Next.js Studio |
