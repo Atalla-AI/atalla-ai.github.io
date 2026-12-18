@@ -32,7 +32,7 @@ python3.13 -m atalla runtime serve --workspace ~/atalla-workspace \
 You can also paste the address `http://127.0.0.1:8765` and the token in **Settings → Runtime**.
 
 3. Allow the browser to reach apps on this device when it asks. If it does not ask and the page says the runtime cannot be reached,
-   open the site settings (icon left of the address bar) for `atalla-ai-studio.web.app` and allow **loopback / local network access**;
+   open the site settings (icon left of the address bar) for the Studio site and allow **loopback / local network access**;
    in Brave also allow localhost access. Without this permission the browser blocks every request to the runtime.
 4. On **GPU analytics**, if the GPU environment is not `READY`, press **Prepare GPU environment** and wait. Then press **Run on GPU**.
 
@@ -67,4 +67,4 @@ Chat answers arrive in **batches** (the bridge polls the notebook); this is not 
 | `HOSTED_GPU_E2E_AUTOMATED` | The deployed Studio origin, driven by an automated Chrome on the owner's computer, reached the real GPU through the loopback runtime |
 | `HOSTED_GPU_E2E_VALIDATED` | The same path, performed by the owner in their own external browser |
 
-As of 2026-12-18 the RAPIDS-suite and Qwen3.5-4B results carry `GPU_VALIDATED` for the installed `0.1.0a15` wheel (the 2026-12-17 runs stay `SOURCE_VALIDATED` history). The hosted path carries `HOSTED_GPU_E2E_AUTOMATED`: the deployed `https://atalla-ai-studio.web.app`, a wrong token refused, a runtime connected over loopback, a dataset registered and queried with DuckDB, a live RAPIDS job (12 PASS, raft-dask BLOCKED), Qwen3.5-4B loaded, answered, streamed and cancelled, then unloaded, and an offline runtime reported. `HOSTED_GPU_E2E_VALIDATED` (the owner's own browser) has not been claimed.
+As of 2026-12-18 the RAPIDS-suite and Qwen3.5-4B results carry `GPU_VALIDATED` for the installed `0.1.0a15` wheel (the 2026-12-17 runs stay `SOURCE_VALIDATED` history). The hosted path carries `HOSTED_GPU_E2E_AUTOMATED`: the [deployed Studio](https://atalla-ai-studio.web.app), a wrong token refused, a runtime connected over loopback, a dataset registered and queried with DuckDB, a live RAPIDS job (12 PASS, raft-dask BLOCKED), Qwen3.5-4B loaded, answered, streamed and cancelled, then unloaded, and an offline runtime reported. `HOSTED_GPU_E2E_VALIDATED` (the owner's own browser) has not been claimed.
