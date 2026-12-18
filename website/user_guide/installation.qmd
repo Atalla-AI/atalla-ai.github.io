@@ -1,19 +1,21 @@
 ---
 
 title: "Installation"
-description: "Requires Python 3.13. Atalla is distributed only from GitHub (Atalla-AI/atalla); there is no PyPI,"
+description: "Requires Python 3.13. Install the alpha from PyPI with pip install atalla==0.1.0a18."
 ---
 
-Requires Python 3.13. Atalla is distributed **only from GitHub** (`Atalla-AI/atalla`); there is no PyPI,
-TestPyPI or other package index release.
+Requires Python 3.13. The alpha is on PyPI: [`atalla-ai`](https://pypi.org/project/atalla-ai/) (the SDK) and
+[`atalla`](https://pypi.org/project/atalla/) (the short name, which installs exactly the matching `atalla-ai`).
 
 ```bash
-python3.13 -m pip install \
-  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.18/atalla_ai-0.1.0a18-py3-none-any.whl
+python3.13 -m pip install atalla==0.1.0a18      # or: python3.13 -m pip install --pre atalla
 python3.13 -m atalla doctor
 ```
 
-This is the GitHub pre-release **v0.1.0-alpha.18** (`0.1.0a18`, commit `f4cc63c2ac683a78fd4146bec060a7b824a161ea`). It installs the SDK and its
+The long description shown on PyPI for `0.1.0a18` was written before publication and still says the project is not on PyPI;
+that text cannot be changed for a published file.
+
+The PyPI files are the bytes of the GitHub pre-release **v0.1.0-alpha.18** (`0.1.0a18`, commit `f4cc63c2ac683a78fd4146bec060a7b824a161ea`). It installs the SDK and its
 dependencies into the current Python; use your own environment tooling if you want isolation. Linux is the only platform the project tests.
 No GPU, CUDA toolkit or Docker is needed to install it. The same wheel (identical bytes) is on [Hugging Face](https://huggingface.co/waqasm86/Atalla-AI).
 
