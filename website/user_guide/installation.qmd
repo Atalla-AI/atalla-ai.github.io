@@ -1,42 +1,40 @@
 ---
 
 title: "Installation"
-description: "Requires Python 3.13. Install the alpha from PyPI with pip install atalla==0.1.0a18."
+description: "Requires Python 3.13. Install the alpha from PyPI with pip install atalla==0.1.0a19."
 ---
 
 Requires Python 3.13. The alpha is on PyPI: [`atalla-ai`](https://pypi.org/project/atalla-ai/) (the SDK) and
 [`atalla`](https://pypi.org/project/atalla/) (the short name, which installs exactly the matching `atalla-ai`).
 
 ```bash
-python3.13 -m pip install atalla==0.1.0a18      # or: python3.13 -m pip install --pre atalla
+python3.13 -m pip install atalla==0.1.0a19      # or: python3.13 -m pip install --pre atalla
 python3.13 -m atalla doctor
 ```
 
-The long description shown on PyPI for `0.1.0a18` was written before publication and still says the project is not on PyPI;
-that text cannot be changed for a published file.
-
-The PyPI files are the bytes of the GitHub pre-release **v0.1.0-alpha.18** (`0.1.0a18`, commit `f4cc63c2ac683a78fd4146bec060a7b824a161ea`). It installs the SDK and its
+The PyPI files are the bytes of the GitHub pre-release **v0.1.0-alpha.19** (`0.1.0a19`, commit `ca6986fc77ff70e90c618f6e3156b1bd5ca22eb1`). It installs the SDK and its
 dependencies into the current Python; use your own environment tooling if you want isolation. Linux is the only platform the project tests.
 No GPU, CUDA toolkit or Docker is needed to install it. The same wheel (identical bytes) is on [Hugging Face](https://huggingface.co/waqasm86/Atalla-AI).
 
 | Asset | SHA-256 |
 | --- | --- |
-| `atalla_ai-0.1.0a18-py3-none-any.whl` | `3747d5c74f2caee0a857cdfed849c92787e581ccb502ab7f2c4fd2eb222ff797` |
-| `atalla_ai-0.1.0a18.tar.gz` | `2a3f108c65e3af4e60b633fd572c7f8da6d21fad875afd4ef42ba48bc032976c` |
-| `release-manifest.json` | `ad76184f9cb275b8df7e078eb0587317fbf7bdfdda7eb4f5ec1e06023af615dc` |
-| `release-descriptor.json` | `c1cb2b33ead4eb8f173448ddc922efa17d0be7d0f47b60bcc0bab5e3d4bd041f` |
-| `release-validation.json` | `88c88915559daae93913d39067c855c2a274dc1ef730bc74ef5c9b9157c28407` |
+| `atalla_ai-0.1.0a19-py3-none-any.whl` | `efd71da7c525320d980c2ddda20d3c66dc0336faf8b2ed10556b37ab85237ce4` |
+| `atalla_ai-0.1.0a19.tar.gz` | `5b3f0bda3f5022a39b0b2d1bd3290f11525d47376596f8b3e6c9a933d2646e87` |
+| `release-manifest.json` | `1529221a0022c3da61f58e219e9c34d405aeaf2b5ce71ee0c8076e7af4932415` |
+| `release-descriptor.json` | `48537c6e52f79c1a4e3a72ec817a389e006e5af0069f7435980a276cef14702c` |
+| `release-validation.json` | `edc8a49d29afd3a80daf6c4164281f1ed5df2adddf4e9cd3c7e89b6ed4ca10a4` |
 | `compatibility-profiles.json` | `79019f24356cba043f2a3524a1fb6eb68f683907882ac313f9cfcf05b6cbe5f5` |
-| `SHA256SUMS` | `76e905689735188b237b7a277143a59872710ff67cd6f53e85a6f0f0effc73bd` |
+| `SHA256SUMS` | `2bd55c22f84c7cff830fa78d400b94b9c2625d824a6043687a86d624763e6d48` |
 
 Check a download against the release's `SHA256SUMS` (`sha256sum -c SHA256SUMS`). The release workflow also creates a GitHub build attestation;
-verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `42e1f4a`). The hashes bind the files to the pinned descriptor; they are not a signature.
+verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `ca6986f`). The hashes bind the files to the pinned descriptor; they are not a signature.
 
 ## Which version is this?
 
 | Item | State |
 | --- | --- |
-| `0.1.0a18` | Current. molab cloud mode (Studio drives the GPU with a browser alone) and the cuCIM add-on. |
+| `0.1.0a19` | Current. Persistent GPU workspace (`atalla.session`); relay workers sign in and prove the connect code. |
+| `0.1.0a18` | Previous. molab cloud mode and the cuCIM add-on. Its cloud worker is refused since the a19 rules. |
 | `0.1.0a15` | Previous. Adds the molab GPU bridge, the RAPIDS analytics suite and the Studio GPU endpoints, and admits `Qwen/Qwen3.5-4B` for the vLLM backend. **Verified from the installed wheel** (the exact released bytes) on an RTX PRO 6000 Blackwell (SM120) on molab: RAPIDS suite 12 PASS and 1 BLOCKED (raft-dask, sandbox limitation), Qwen3.5-4B engine checks 12/12 including an asserted long-context retrieval, RAPIDS beside a resident model 2/2. One GPU model, one provider, one session; no speedup claim. |
 | `0.1.0a14` | Previous release, still published unchanged. Fixes wrong GPU aggregation results in a13 and the review findings of 2026-12-17; adds the vLLM inference engine and chat transport. **Verified on an RTX PRO 6000 Blackwell (SM120) on molab** from the published Hugging Face revision: engine FP16 16/16, BF16 15/16, chat API 8/8, RAPIDS beside vLLM 15/15, notebooks 09/10/11/12/16/18 under this release identity. One GPU model; not a compatibility rate. **Known limitation (atalla#10):** the dependency dry run can run the build backend of a transitive direct-URL source dependency; fixed in the unreleased `0.1.0a15` |
 | `0.1.0a13`, `0.1.0a12` | Hugging Face only, not GitHub releases. a13 has a GPU aggregation defect: use a14 |
@@ -69,5 +67,4 @@ gh pr checks 3 --repo Atalla-AI/atalla
 
 ## PyPI
 
-Nothing is on PyPI yet. The `pypi.yml` workflow is ready and waits for the owner to register its trusted publisher for the `atalla-ai` and
-`atalla` projects. Until then install the release wheel by URL as above; do not install a package named `atalla` from any index.
+`atalla-ai` and `atalla` are published from the GitHub release files. Later uploads come from the same verified bytes.

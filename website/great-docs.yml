@@ -12,7 +12,7 @@ source:
   branch: SDK_COMMIT    # replaced by stage_source.py with the pinned SDK commit, so links never move
 
 site_url: https://atalla-ai.github.io/
-pypi: false             # distributed from GitHub releases and Hugging Face, not PyPI
+pypi: true              # published from the GitHub release files
 package_info_page: false
 attribution: true
 dark_mode_toggle: true
@@ -68,6 +68,7 @@ user_guide:
     contents:
       - gpu.qmd
       - rapids-and-qwen.qmd
+      - workspace.qmd
       - sm120.qmd
       - benchmarks.qmd
       - huggingface.qmd

@@ -4,6 +4,11 @@ title: "Release notes"
 description: "0.1.0a4 (merged in Atalla-AI/atalla5, not tagged, not released)"
 ---
 
+## 0.1.0a19 (2026-12-19)
+
+Persistent GPU workspace (`atalla.session`), authenticated relay workers (breaking for a18 cloud mode), on PyPI, GitHub and Hugging Face. See
+[Persistent GPU workspace](workspace.qmd).
+
 ## 0.1.0a18 on PyPI (2026-12-19)
 
 `atalla-ai` and `atalla` 0.1.0a18 were published to PyPI from the GitHub release files. The sections below are older history.

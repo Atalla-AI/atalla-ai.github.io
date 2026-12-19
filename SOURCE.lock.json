@@ -1,20 +1,23 @@
 {
- "schema": 1,
- "note": "Immutable inputs of the documentation build. Change deliberately; the workflow never follows a branch tip.",
- "sdk": {
-  "repository": "https://github.com/Atalla-AI/atalla",
-  "commit": "f4cc63c2ac683a78fd4146bec060a7b824a161ea",
-  "project_version": "0.1.0a18",
-  "released_version": "0.1.0a18"
- },
- "great_docs": {
-  "repository": "https://github.com/posit-dev/great-docs",
-  "commit": "d9f2603f0b1fbaa64b56de2b370c1d6d7a08de6e",
-  "reported_version": "0.17.1.dev1741+gd9f2603f0",
-  "install": "source at the pinned commit via PYTHONPATH; Ruff omitted (optional formatter, fallback verified)"
- },
- "quarto": {"version": "1.11.9", "install": "standalone (quarto-dev/quarto-actions/setup in CI)"},
- "python": "3.13",
- "canonical_url": "https://atalla-ai.github.io/",
- "reference_pattern": "stokastisk-ai/stokastisk-ai.github.io at 426dc82 (Great Docs predecessor), read only"
+  "schema": 1,
+  "note": "Immutable inputs of the documentation build. Change deliberately; the workflow never follows a branch tip.",
+  "sdk": {
+    "repository": "https://github.com/Atalla-AI/atalla",
+    "commit": "ca6986fc77ff70e90c618f6e3156b1bd5ca22eb1",
+    "project_version": "0.1.0a19",
+    "released_version": "0.1.0a19"
+  },
+  "great_docs": {
+    "repository": "https://github.com/posit-dev/great-docs",
+    "commit": "d9f2603f0b1fbaa64b56de2b370c1d6d7a08de6e",
+    "reported_version": "0.17.1.dev1741+gd9f2603f0",
+    "install": "source at the pinned commit via PYTHONPATH; Ruff omitted (optional formatter, fallback verified)"
+  },
+  "quarto": {
+    "version": "1.11.9",
+    "install": "standalone (quarto-dev/quarto-actions/setup in CI)"
+  },
+  "python": "3.13",
+  "canonical_url": "https://atalla-ai.github.io/",
+  "reference_pattern": "stokastisk-ai/stokastisk-ai.github.io at 426dc82 (Great Docs predecessor), read only"
 }

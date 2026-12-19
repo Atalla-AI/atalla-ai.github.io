@@ -1,0 +1,51 @@
+---
+title: "Persistent GPU workspace"
+description: "atalla.session keeps datasets and Qwen3.5-4B resident on a molab GPU between requests (0.1.0a19)."
+---
+
+Since `0.1.0a19`, `atalla.session` runs two long-lived processes beside your notebook: a data worker (RAPIDS) and a model worker (vLLM).
+Rerunning a cell, stopping a reply or closing Studio unloads nothing. Use [Notebook 27](notebooks.qmd) for a complete run.
+
+```python
+from atalla.session import GpuSession
+
+session = GpuSession.start(data_folders=["/marimo/data"])     # reconnects if one is running
+sales = session.data.load("/marimo/data/sales.parquet")
+clean = session.data.deduplicate(sales)
+session.model.load()                                          # Qwen/Qwen3.5-4B, once
+answer = session.assistant.ask("Which region earns the most?", datasets=[clean])
+print(answer.answer)
+print(answer.code)                                            # the cell that repeats the computation
+```
+
+The sandbox needs a RAPIDS environment (`atalla.runtime.molab_setup`) and, for the model, the Atalla vLLM build
+([installation on Hugging Face](https://huggingface.co/waqasm86/Atalla-AI)). `session.shutdown()` frees the GPU; nothing else does.
+
+## Studio
+
+The **GPU workspace** page of [Atalla Studio](https://atalla-ai-studio.web.app) shows resident objects and GPU memory and asks questions of
+them. Connect from **GPU analytics** and run the connect code in the notebook with `atalla.runtime.cloud_worker.start(code)`. Since a19 the
+worker signs in anonymously and proves it holds the code; knowing a session's path alone gives no access. a18 workers are refused.
+
+## What was measured
+
+One RTX PRO 6000 Blackwell (SM120) on molab, 2026-12-19, released `0.1.0a19` wheel, synthetic data:
+
+| Check | Result |
+| --- | --- |
+| Model loads across reruns, Studio questions and reconnects | 1 |
+| GPU figures against plain Python (20,000 rows) | 8 of 8 |
+| Questions answered through typed tools | 4 of 4 |
+| 50 million rows: load, group and sum (matches NumPy) | 0.8 s, 0.2 s; GPU use rose about 9.5 GiB |
+| Data worker killed, then restore from checkpoint | old handles refused; same figures |
+| Over-budget join, malformed requests, expired session | refused with typed errors |
+
+Not validated: several users at once, sandbox expiry, a model-worker crash, other GPU models.
+
+## Limits
+
+- Data jobs run one at a time. A generation runs one at a time.
+- `assistant.ask` computes with typed tools and reports numbers it could not match; read the answer.
+- `assistant.propose_cell` in a19 is unreliable: on 100 templated requests Qwen3.5-4B produced a correct cell for 25. Read a proposed cell
+  before running it. A better prompt is on `main`, not yet released.
+- A molab sandbox ends on its own schedule; `session.checkpoint()` saves datasets to disk, not off the sandbox.
