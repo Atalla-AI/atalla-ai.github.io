@@ -54,7 +54,7 @@ No GPU port is exposed and no tunnel is used. Your data stays in the runtime wor
 
 ```bash
 python3.13 -m pip install \
-  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.19/atalla_ai-0.1.0a19-py3-none-any.whl marimo==0.26.1
+  https://github.com/Atalla-AI/atalla/releases/download/v0.1.0-alpha.20/atalla_ai-0.1.0a20-py3-none-any.whl marimo==0.26.1
 python3.13 -m atalla runtime serve --workspace ~/atalla-workspace \
   --allow-origin https://atalla-ai-studio.web.app --molab-pair --open
 ```
