@@ -8,7 +8,7 @@ This page is dated **2026-12-17** and states only what a recorded run or a merge
 
 ## Releases
 
-The latest release is `v0.1.0-alpha.19` (GitHub pre-release; the identical files are on PyPI and Hugging Face). Install the release, not `main`, unless you are developing.
+The latest release is `v0.1.0-alpha.20` (GitHub pre-release; the identical files are on PyPI and Hugging Face). Install the release, not `main`, unless you are developing.
 
 ## Dependency governance
 

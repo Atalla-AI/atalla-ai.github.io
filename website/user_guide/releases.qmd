@@ -4,6 +4,12 @@ title: "Release notes"
 description: "0.1.0a4 (merged in Atalla-AI/atalla5, not tagged, not released)"
 ---
 
+## 0.1.0a20 (2026-12-20)
+
+Studio chat and **GPU workspace → Ask** now receive the session facts (model, GPU, objects and their lineage, job times), so they can say which model is serving and
+describe the work. Ask keeps older objects the question names and prefers the de-duplicated table for totals. Also adds an MCP server for the session.
+Checked through the deployed Studio with Qwen3.5-4B on one RTX PRO 6000 Blackwell molab session, synthetic data; model answers can still be wrong.
+
 ## 0.1.0a19 (2026-12-19)
 
 Persistent GPU workspace (`atalla.session`), authenticated relay workers (breaking for a18 cloud mode), on PyPI, GitHub and Hugging Face. See
