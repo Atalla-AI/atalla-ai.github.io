@@ -1,0 +1,58 @@
+---
+title: "Workflows run by the SDK"
+description: "The Python workflow runner, the typed runtime API, the opt-in FastAPI backend and how destructive operations are confirmed."
+---
+
+::: {.callout-warning}
+## Availability
+Everything on this page is on the `main` branch of Atalla-AI/atalla. It is **not in the released wheel** (a20 does not have it; the next release will). Nothing here has been
+validated on a GPU yet: the runner, routes and backend are CPU-tested, and the Studio sync is tested against the Firebase emulators.
+:::
+
+## One place where workflows run
+
+A workflow is a typed graph (`atalla.studio-workflow/1`): nodes with an operation and settings, edges between named ports. Studio's canvas edits it; the SDK runs it.
+The runner validates it (unknown operations, missing settings, ports that do not exist, an input wired twice or not at all, cycles), executes it in topological order against the
+persistent GPU session, and stops at the first failure. It never evaluates Python, SQL or shell text.
+
+```python
+from atalla.session import GpuSession
+from atalla.session.workflows import WorkflowRunner, validate
+
+session = GpuSession.attach()               # the session that is already running; nothing is started or stopped
+assert validate(workflow) == []             # `workflow` is the typed dict Studio submits
+execution = WorkflowRunner(session).start(workflow, key="revenue-1", track="online", wait=True)
+print(execution.view()["state"], execution.run_id)
+```
+
+- **Idempotent.** The execution id is derived from the workflow and your key: starting the same workflow with the same key returns the same execution and computes nothing twice.
+- **Cancellable** between steps (a running GPU call is not interrupted); one execution touches the GPU at a time and at most eight wait.
+- **Tracked.** `track="online"` records a run that Studio can list; each step is an event, with the SDK's own operation events. Rows, prompts and secrets are not recorded.
+- **Grounded narration.** The model step receives a bounded prompt of measured results that names the run id and the object versions. The model is never loaded or unloaded by a workflow unless you ask for that.
+- **Reuse.** Kept results are reused only when you ask (`reuse="existing"`); the default creates a new version and replaces nothing.
+
+## Freeing GPU memory needs a confirmed plan
+
+`workflows/plan` lists what a destructive workflow would free right now and returns a single-use token valid for two minutes, bound to those exact objects and versions, the model and the
+session. Starting with that token re-checks the targets; if anything changed, the start is refused and a new plan is returned. Over Studio's relay the direct routes that free memory or unload the
+model answer 403; only a confirmed plan can do it. A prefix may only start with `wf_` or `keep_`.
+
+## The typed runtime API
+
+`schemas/runtime-openapi.json` (OpenAPI 3.1) is generated from `atalla.contracts`, together with `schemas/contracts.json`. Studio generates its validators, types and route client from those two
+files, and CI fails when they drift. Routes without a schema are listed as untyped.
+
+## The FastAPI backend (optional)
+
+The loopback runtime has two backends over the same `Runtime`: the standard-library server (default) and a FastAPI/uvicorn adapter. Both bind 127.0.0.1 only, and parity is tested.
+
+```text
+pip install "atalla-ai[runtime-api]"
+atalla runtime serve --server asgi        # or ATALLA_RUNTIME_SERVER=asgi for the molab relay worker
+```
+
+Remove the flag to go back. Studio reaches a notebook only through the sealed relay; there is no public port.
+
+## Notebook 31
+
+Notebook 31 attaches to your session, runs one typed workflow through the runner, shows the measured rows and the answer, and writes a small evidence file. It contains no transport code and no token, and creates nothing unless you set `ALLOW_SYNTHETIC_FIXTURE = True`.
