@@ -75,6 +75,7 @@ user_guide:
   - section: "Studio and notebooks"
     contents:
       - studio-runtime.qmd
+      - workflow-runner.qmd
       - marimo.qmd
       - notebooks.qmd
       - firebase.qmd
