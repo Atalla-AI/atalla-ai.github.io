@@ -4,6 +4,15 @@ title: "Release notes"
 description: "0.1.0a4 (merged in Atalla-AI/atalla5, not tagged, not released)"
 ---
 
+## 0.1.0a21 (2026-12-29)
+
+Published to PyPI, GitHub (pre-release `v0.1.0-alpha.21`) and Hugging Face. `atalla.login(code, backend="asgi")` runs a backend preflight in a separate interpreter and
+leaves a running relay untouched when it fails; the status shows the SDK version, source, Python and backend. The relay worker coalesces stream chunks (default 50 ms
+window) and wakes on new requests instead of polling only. `atalla.runtime.asgi_overlay` builds a pure-Python ASGI overlay; the `studio` extra pulls the ASGI packages.
+`molab_setup` no longer reports an overlay READY when its compiled libraries are missing (molab restores `/marimo` without `.so` files; keep compiled overlays under `/tmp`).
+Checked on one RTX PRO 6000 Blackwell molab session with Qwen3.5-27B-FP8 (provenance UNVERIFIED): RAPIDS suite 12 PASS, raft-dask BLOCKED; one chat answer from the notebook host.
+Not measured: real Firebase latency, browser time to first text, the owner's own browser.
+
 ## 0.1.0a20 (2026-12-20)
 
 Studio chat and **GPU workspace → Ask** now receive the session facts (model, GPU, objects and their lineage, job times), so they can say which model is serving and
