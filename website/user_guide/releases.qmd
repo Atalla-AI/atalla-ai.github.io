@@ -4,6 +4,12 @@ title: "Release notes"
 description: "0.1.0a4 (merged in Atalla-AI/atalla5, not tagged, not released)"
 ---
 
+## 0.1.0a22 (2026-12-30)
+
+PyPI (`atalla-ai` and `atalla`), GitHub pre-release `v0.1.0-alpha.22` and Hugging Face, byte-identical. `Qwen/Qwen3.5-27B-FP8` is admitted for the vLLM backend on
+12 engine checks run through the installed a21 wheel (one RTX PRO 6000 Blackwell molab session, synthetic prompts); the label applies at the next model load.
+The model worker reports vLLM's real finish reason (`length` when the token cap ended the reply). a22 itself was not requalified on the GPU; no latency was measured.
+
 ## 0.1.0a21 (2026-12-29)
 
 Published to PyPI, GitHub (pre-release `v0.1.0-alpha.21`) and Hugging Face. `atalla.login(code, backend="asgi")` runs a backend preflight in a separate interpreter and
