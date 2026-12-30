@@ -1,39 +1,40 @@
 ---
 
 title: "Installation"
-description: "Requires Python 3.13. Install the alpha from PyPI with pip install atalla==0.1.0a21."
+description: "Requires Python 3.13. Install the alpha from PyPI with pip install atalla==0.1.0a22."
 ---
 
 Requires Python 3.13. The alpha is on PyPI: [`atalla-ai`](https://pypi.org/project/atalla-ai/) (the SDK) and
 [`atalla`](https://pypi.org/project/atalla/) (the short name, which installs exactly the matching `atalla-ai`).
 
 ```bash
-python3.13 -m pip install atalla==0.1.0a21      # or: python3.13 -m pip install --pre atalla
+python3.13 -m pip install atalla==0.1.0a22      # or: python3.13 -m pip install --pre atalla
 python3.13 -m atalla doctor
 ```
 
-The GitHub pre-release files are listed below. The PyPI wheel (`91abfcc10b3d87dcf7be3f0aaff027827ab6f3c96b479386dffdf12c696b4b80`, also on Hugging Face) has the same file contents as the GitHub wheel but different zip timestamps, so its hash differs; the sdist hashes also differ. For a21 the files of the GitHub pre-release **v0.1.0-alpha.21** (`0.1.0a21`, commit `fd713d4`). It installs the SDK and its
+The PyPI files are the bytes of the GitHub pre-release **v0.1.0-alpha.22** (`0.1.0a22`, commit `75889d2`; for a21 the PyPI wheel differs from the GitHub wheel in zip timestamps only, a22 is byte-identical). It installs the SDK and its
 dependencies into the current Python; use your own environment tooling if you want isolation. Linux is the only platform the project tests.
 No GPU, CUDA toolkit or Docker is needed to install it. The same wheel (identical bytes) is on [Hugging Face](https://huggingface.co/waqasm86/Atalla-AI).
 
 | Asset | SHA-256 |
 | --- | --- |
-| `atalla_ai-0.1.0a21-py3-none-any.whl` | `8939869c183ed19babc772c364cb057c5e610cfc40c2e7145fa2e4116ea4d0a3` |
-| `atalla_ai-0.1.0a21.tar.gz` | `1541414596b31bbf64e5870127e784fc552b3f2079059d03385c0944887c52bb` |
-| `release-manifest.json` | `e23bbe0ba36d47456aaaaa1936c42045a0b64cc97232e6d66b429215a81ac7ee` |
-| `release-descriptor.json` | `5afba3dddf15debe3ea527c4926815d032bcb288a550a2beda4a94ad4eb8a551` |
-| `release-validation.json` | `3653c0c78021aedd419183751cca42c8b03710b349d287ea34ca50f5c4cd5690` |
+| `atalla_ai-0.1.0a22-py3-none-any.whl` | `d9c5e1c1df9e39ab8c8dd642daaa74959c3b8ac1cb3ef3160e930bda510bbc17` |
+| `atalla_ai-0.1.0a22.tar.gz` | `11bacec68555f7a368163f3818e6abc6f726b00db4f9299c748575789b627b04` |
+| `release-manifest.json` | `410240fabc34e7110cec3db35e969716bf92e54dc14946cdf528a1104a3302e1` |
+| `release-descriptor.json` | `e2b3132a0f2240043139f8e6353754f99f60887baf0e7f0b9da73f8b19c6074e` |
+| `release-validation.json` | `ebb410addbb2757b9e34542240b65848c069ea73d5f3c49bdb320622c0a50e6b` |
 | `compatibility-profiles.json` | `79019f24356cba043f2a3524a1fb6eb68f683907882ac313f9cfcf05b6cbe5f5` |
-| `SHA256SUMS` | `1eedc5075c96910a53022b7b6929b14daf58a7b4d7b811bff746eb0af13322cc` |
+| `SHA256SUMS` | `645129f7b79d8b2aa18f6ce473bcfd240bfbc93087012e52a2d7f9169826b320` |
 
 Check a download against the release's `SHA256SUMS` (`sha256sum -c SHA256SUMS`). The release workflow also creates a GitHub build attestation;
-verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `fd713d4`). The hashes bind the files to the pinned descriptor; they are not a signature.
+verify it with `gh attestation verify <wheel> -R Atalla-AI/atalla` (needs a GitHub CLI release that ships `gh attestation`; the attestation's SLSA statement names the wheel and sdist digests above, the `release.yml` workflow on `main` and commit `75889d2`). The hashes bind the files to the pinned descriptor; they are not a signature.
 
 ## Which version is this?
 
 | Item | State |
 | --- | --- |
-| `0.1.0a21` | Current. `atalla.login(code, backend="asgi")` checks the relay backend before replacing a worker; the relay streams without the old fixed delay. |
+| `0.1.0a22` | Current. Admits `Qwen/Qwen3.5-27B-FP8` for vLLM on recorded evidence and reports the real finish reason. |
+| `0.1.0a21` | Previous. `atalla.login(code, backend="asgi")` checks the relay backend before replacing a worker; the relay streams without the old fixed delay. |
 | `0.1.0a20` | Previous. Studio chat and Ask know the session and the served model. |
 | `0.1.0a19` | Previous. Persistent GPU workspace (`atalla.session`); relay workers sign in and prove the connect code. |
 | `0.1.0a18` | Previous. molab cloud mode and the cuCIM add-on. Its cloud worker is refused since the a19 rules. |
