@@ -10,7 +10,7 @@ description: "Repositories, pins, locks, CI and how a build becomes a release."
 | `Atalla-AI/atalla` | Python SDK, CLI, runtime, molab bridge |
 | `Atalla-AI/atalla-cuda` | Native SM120 recipe, build hashes, provenance |
 | `Atalla-AI/atalla-notebooks` | marimo notebooks and the notebook manifest |
-| `Atalla-AI/atalla-studio` | Static Next.js Studio |
+| `Atalla-AI/atalla-studio` | Static Vue 3 (Vite) Studio |
 | `Atalla-AI/atalla-firebase` | Hosting, Firestore rules, config lock, guarded deploy |
 | `Atalla-AI/atalla-actions` | Reusable workflows: pin agreement, stack graph, evidence admission, version watch |
 | `Atalla-AI/atalla-operations` | Evidence, runbooks, status, rollback |
