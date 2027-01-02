@@ -11,7 +11,7 @@ BASE = "https://atalla-ai.github.io/"
 
 
 NOT_FOUND = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found | Atalla</title><meta name="robots" content="noindex"><link rel="canonical" href="https://atalla-ai.github.io/404.html"><link rel="icon" href="/favicon.svg">
+<title>Page not found | Atalla</title><meta name="description" content="This Atalla documentation page does not exist. Start again from the home page."><meta name="robots" content="noindex"><link rel="canonical" href="https://atalla-ai.github.io/404.html"><link rel="icon" href="/favicon.svg">
 <style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem}a{color:#1f4fd8}@media(prefers-color-scheme:dark){a{color:#8fb0ff}}</style></head>
 <body><main><h1>Page not found</h1><p>That page does not exist. Pages of the previous Atalla site keep their addresses and redirect to the new ones.</p>
 <ul><li><a href="/">Home</a></li><li><a href="/user-guide/getting-started.html">Get started</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></main></body></html>
